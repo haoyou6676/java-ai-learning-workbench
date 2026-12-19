@@ -1,0 +1,33 @@
+/* Shared feedback: native navigation, no click interception or added delay. */
+:root{--motion-ease:cubic-bezier(.16,1,.3,1)}
+@view-transition{navigation:auto}
+::view-transition-group(root),::view-transition-group(site-header){animation-duration:260ms;animation-timing-function:var(--motion-ease)}
+::view-transition-old(root){animation:page-leave 160ms ease-out both}
+::view-transition-new(root){animation:page-arrive 260ms var(--motion-ease) both}
+.site-header{view-transition-name:site-header}
+@keyframes page-leave{to{opacity:0}}
+@keyframes page-arrive{from{opacity:0}to{opacity:1}}
+
+/* Individual transforms preserve controls that already use transform. */
+body button,body a.button,body .new-learning{transition:background-color 180ms ease-out,color 180ms ease-out,border-color 180ms ease-out,scale 140ms var(--motion-ease)}
+body button:not(:disabled):active,body a.button:active,body .new-learning:active{scale:.98}
+body :is(.solid,.primary-button,.account-submit,.primary,.new-learning),#intent-submit{transition:background-color 180ms ease-out,color 180ms ease-out,border-color 180ms ease-out,translate 240ms var(--motion-ease),scale 140ms var(--motion-ease)}
+:is(.solid,.primary-button,.account-submit,.new-learning) svg,#intent-submit svg{transition:translate 240ms var(--motion-ease)}
+.nav-links>a{position:relative;transition:color 180ms ease-out}
+.nav-links>a::after{content:"";position:absolute;inset:auto 0 5px;height:1px;background:currentColor;scale:0 1;transform-origin:left;transition:scale 260ms var(--motion-ease)}
+.nav-links>a:focus-visible::after{scale:1 1}
+.account-tabs button::after{animation:tab-indicator 220ms var(--motion-ease)}
+@keyframes tab-indicator{from{scale:.7 1;opacity:.4}to{scale:1 1;opacity:1}}
+@media(hover:hover) and (pointer:fine){
+  body :is(.solid,.primary-button,.account-submit,.primary,.new-learning):not(:disabled):hover,#intent-submit:not(:disabled):hover{translate:0 -1px}
+  :is(.solid,.primary-button,.account-submit,.new-learning):not(:disabled):hover svg{translate:2px 0}
+  #intent-submit:not(:disabled):hover svg{translate:0 -2px}
+  .nav-links>a:hover::after{scale:1 1}
+}
+@media(prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+  body button,body a.button,body .new-learning,body :is(.solid,.primary-button,.account-submit,.primary),#intent-submit{translate:none!important;scale:1!important;transition:none!important}
+  :is(.solid,.primary-button,.account-submit,.new-learning) svg,#intent-submit svg{translate:none!important;transition:none!important}
+  .nav-links>a::after,.account-tabs button::after{animation:none!important;transition:none!important}
+}

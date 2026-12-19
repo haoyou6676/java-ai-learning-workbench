@@ -1,0 +1,55 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1792832400000,
+      "tag": "0000_system",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1793116800000,
+      "tag": "0001_learning_followups",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1793116801000,
+      "tag": "0002_career_exploration",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1793462400000,
+      "tag": "0003_learning_tools",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1793462401000,
+      "tag": "0004_reading_annotations",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1793836800000,
+      "tag": "0005_learning_creations",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1794150403974,
+      "tag": "0006_student_workspace",
+      "breakpoints": true
+    }
+  ]
+}

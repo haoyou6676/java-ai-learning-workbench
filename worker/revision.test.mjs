@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {daysBetween,scheduleTasks,makePlan,rememberWrong,validatePaper} from '../dist/revision-model.js';
+assert.equal(daysBetween('2028-02-28','2028-03-01'),2);
+assert.throws(()=>daysBetween('2027-02-29','2027-03-01'));
+assert.throws(()=>scheduleTasks([],{start:'2026-11-09',examDate:'2026-11-08',dailyMinutes:60}));
+const tasks=[{id:'done',minutes:30,done:true,due:'2026-11-09'},{id:'a',minutes:25},{id:'b',minutes:25},{id:'c',minutes:25}];
+const assigned=scheduleTasks(tasks,{start:'2026-11-09',examDate:'2026-11-10',dailyMinutes:30});
+assert.deepEqual(assigned.map(t=>t.due),['2026-11-09','2026-11-10',null,null]);
+assert.equal(tasks[1].due,undefined,'preview must not mutate existing dates');
+assert.throws(()=>scheduleTasks([{minutes:40}],{start:'2026-11-09',examDate:'2026-11-10',dailyMinutes:30}));
+const plan=makePlan({title:'复习',points:[{key:'a',title:'算法',percentage:null}],examDate:'2026-11-11',dailyMinutes:15},'2026-11-09');
+assert.equal(plan.tasks.length,2);assert.ok(plan.tasks.every(t=>t.minutes<=15));
+const state={},q={prompt:'2+3?',options:['4','5'],answer:1};rememberWrong(state,q,{correct:false,at:'2026-11-09'});rememberWrong(state,q,{correct:false});rememberWrong(state,{...q,prompt:'2+2?'},{correct:true});
+assert.equal(state.tools.revision.wrongs.length,1);assert.deepEqual(state.tools.revision.wrongs[0].attempts,[]);
+assert.throws(()=>validatePaper({title:'题',source:'javascript:alert(1)',questions:[q]}));
+assert.throws(()=>validatePaper({title:'题',source:'https://example.com',questions:[{...q,answer:2}]}));
+assert.equal(validatePaper({title:'题',source:'https://example.com',questions:[q]}).questions[0].options.length,2);
+console.log('Revision date, capacity, immutable preview, wrong-answer and import checks passed.');

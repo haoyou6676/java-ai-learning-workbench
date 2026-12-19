@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <link rel="stylesheet" href="/motion.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>计算机二级 · 仰望星空</title><link rel="icon" href="/favicon.svg">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/brand.css"><link rel="stylesheet" href="/programming.css"><link rel="stylesheet" href="/typography.css"><link rel="stylesheet" href="/site-system.css">
+  <style>
+    .ncre-page .academy-intro { grid-template-columns: 1fr; gap: 18px; padding-bottom: 28px; }
+    .ncre-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 14px 28px; padding: 24px 0 18px; }
+    .ncre-controls > .academy-filters { flex: 1 1 240px; }
+    .ncre-controls .academy-search { width: 100%; }
+    .ncre-progress { display: grid; gap: 4px; min-width: 140px; font-size: 13px; color: var(--muted); }
+    .ncre-progress progress { width: 100%; height: 8px; }
+    .ncre-links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
+    .ncre-links a { display: inline-flex; align-items: center; min-height: 36px; }
+    .ncre-list { margin-top: 22px; border-top: 1px solid var(--line); }
+    .ncre-unit { border-bottom: 1px solid var(--line); padding: 0 4px; }
+    .ncre-unit > summary { cursor: pointer; padding: 14px 0; font-weight: 600; }
+    .ncre-body { max-width: 76ch; padding: 0 0 20px 16px; overflow-wrap: anywhere; }
+    .ncre-body > p { margin: 0 0 12px; }
+    .ncre-body h3 { font-size: 17px; margin: 20px 0 6px; }
+    .ncre-points { list-style: decimal; padding-inline-start: 22px; margin-block: 0 24px; }
+    .ncre-points li + li { margin-block-start: 16px; }
+    .ncre-points li::marker { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+    .ncre-points h3 { margin: 0 0 5px; }
+    .ncre-points p { margin: 0; line-height: 1.8; }
+    .ncre-points pre { margin: 8px 0 0; padding: 10px 12px; overflow: auto; border-radius: 8px; background: var(--surface); }
+    .ncre-answer > summary { cursor: pointer; min-height: 32px; color: var(--muted); }
+    .ncre-answer p { margin: 0 0 12px; }
+    .ncre-done { display: flex; align-items: center; gap: 8px; min-height: 38px; cursor: pointer; }
+  </style>
+  <script type="module" src="/ncre.js"></script>
+</head>
+<body class="academy-page ncre-page site-interior">
+  <a class="academy-skip" href="#ncre-subject">跳到科目选择</a>
+  <header class="academy-header">
+    <a class="academy-brand" href="/" aria-label="仰望星空首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 2 3.7 10.3L30 16l-10.3 3.7L16 30l-3.7-10.3L2 16l10.3-3.7Z"/></svg>仰望星空</a>
+    <nav aria-label="主导航"><a href="/programming.html">编程学院</a><a href="/prepare.html">备考与教材精讲</a></nav>
+    <button class="theme-toggle" type="button" aria-label="切换日间与星空夜览">切换外观</button>
+  </header>
+  <main class="academy-shell">
+    <section class="academy-intro" aria-labelledby="ncre-title"><div>
+      <h1 id="ncre-title">全国计算机等级考试 · 二级</h1>
+      <p>先过公共基础，再按报考科目查考点、做练习。</p>
+    </div></section>
+    <div class="ncre-controls">
+      <div class="academy-filters"><div class="academy-search">
+        <label for="ncre-subject">选择科目</label><select id="ncre-subject"></select>
+      </div></div>
+      <label class="ncre-progress"><span id="ncre-progress-label" role="status"></span><progress id="ncre-progress" value="0"></progress></label>
+    </div>
+    <div class="ncre-links"><a id="ncre-outline" href="https://ncre.neea.edu.cn/html1/report/2412/185-1.htm">本科学习大纲</a><a href="https://ncre.neea.edu.cn/html1/category/1507/848-1.htm">官方样题</a><a href="https://ncre.neea.edu.cn/xhtml1/report/2507/46-1.htm">官方教材目录</a></div>
+    <p id="ncre-format" class="academy-disclosure"></p>
+    <div id="ncre-related" class="ncre-links" aria-label="配套课程"></div>
+    <section id="ncre-modules" class="ncre-list" aria-label="知识点和练习"></section>
+    <p id="ncre-storage" class="academy-disclosure" role="status">复习进度保存在当前浏览器。</p>
+    <noscript>启用 JavaScript 后即可选择科目并查看讲解。</noscript>
+  </main>
+  <footer class="academy-footer"><span>仰望星空</span><a href="/">返回首页</a></footer>
+</body>
+</html>

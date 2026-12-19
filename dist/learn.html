@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <link rel="stylesheet" href="/motion.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101e36">
+  <meta name="description" content="仰望星空 AI 编程学习台：Java 与 AI 协作游戏制作课程，简短知识点、四步学习、逐级提示和项目实践。">
+  <title>仰望星空 · Java · 系统课程</title>
+  <link rel="icon" href="/favicon.svg">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="preload" href="/assets/course-reading-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=journey-20261217">
+  <link rel="stylesheet" href="/lesson-images.css">
+  <link rel="modulepreload" href="/course-directory-index.js">
+  <script type="module" src="/course-directory-preview.js"></script>
+  <script type="module" src="/app.js?v=py-report-1"></script>
+  <script type="module" src="/sky.js"></script>
+<link rel="stylesheet" href="/typography.css">
+  <link rel="stylesheet" href="/site-system.css">
+</head>
+<body class="site-interior course-learning-page">
+  <a class="skip" href="#lesson-title">跳到课程内容</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="课程导航">
+      <a class="brand" href="/" aria-label="仰望星空学习台首页"><span class="brand-mark" aria-hidden="true">✦</span><span class="brand-label"><span class="brand-cn">仰望星空</span><span class="brand-en">LOOK UP · LEARN ON</span></span></a>
+      <nav class="space-links" aria-label="学习空间"><a class="nav-space" href="/programming.html"><svg class="action-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>全部课程</a><a class="nav-space" href="/dashboard.html"><svg class="action-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V10m7 10V4m7 16v-7"/></svg>我的学习</a></nav>
+
+      <div class="nav-current"><span aria-hidden="true">▦</span><span id="course-name">Java · 系统课程</span><span class="tiny-dot"></span></div><label class="sr-only" for="course-select">选择学习课程</label><select id="course-select"><option value="java">Java · 系统课程</option><option value="game">AI 协作编程与游戏制作</option></select>
+      <div class="chapter-label"><span>课程目录</span><span id="chapter-count"></span></div>
+      <button id="toggle-catalog" class="catalog-toggle" aria-expanded="false" aria-controls="lesson-nav">本课目录 ▾</button><div class="catalog-controls"><svg class="action-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5"/></svg><label class="sr-only" for="course-search">搜索课程</label><input id="course-search" aria-controls="lesson-nav" enterkeyhint="search" type="search" maxlength="80" placeholder="搜索课名或知识点"></div><nav id="lesson-nav" aria-label="全部课程"><p class="catalog-empty" role="status">正在读取课程目录…</p></nav>
+      <section class="sidebar-progress" aria-label="学习进度"><div class="progress-card"><div><span>学习进度</span><span id="progress-percent">0%</span></div><progress id="chapter-progress" max="8" value="0" aria-label="整体学习进度"></progress><p id="progress-copy">从第一句代码开始就好。</p></div><div class="local-note"><span class="tiny-dot"></span><span id="save-note">进度保存在当前浏览器</span></div></section>
+
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><div class="breadcrumb"><span id="course-breadcrumb">Java 课程</span> <span>/</span> <strong id="breadcrumb-lesson">第一课</strong></div><div class="top-actions"><button type="button" id="exit-reading" hidden>退出专注</button><button class="theme-toggle" type="button" aria-label="切换日间与夜览模式" aria-pressed="false">日间 / 夜览</button><details class="reader-controls">
+          <summary aria-label="阅读设置与学习工具" title="阅读设置与学习工具"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4m5 0h9M3 12h10m5 0h3M3 18h6m5 0h7"/><circle cx="9.5" cy="6" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/><circle cx="11.5" cy="18" r="2.5"/></svg></summary>
+          <div class="reader-settings">
+            <button type="button" id="reading-width" aria-pressed="false">专注阅读</button>
+            <button type="button" id="larger-type" aria-pressed="false">放大正文</button>
+            <button type="button" id="reading-focus" aria-pressed="true">突出讲义重点</button>
+            <button class="sky-toggle" type="button" aria-pressed="true" aria-label="暂停星空动效">星空动效 · 开</button>
+            <button class="mode-badge" id="open-mode" type="button">课程与练习说明</button>
+            <a href="/workspace.html">学习工作台</a>
+          </div>
+        </details></div></header>
+      <main>
+        <div class="lesson-pending"><span role="status">正在载入课程…</span> <button id="lesson-retry" type="button" hidden>重新载入</button></div>
+        <section class="lesson-heading">
+          <div class="lesson-heading-copy">
+            <div class="lesson-meta">
+            <span class="chapter-chip">JAVA · 零基础入门</span>
+            <span class="lesson-duration" id="duration">约 10 分钟</span>
+          </div>
+            <h1 id="lesson-title" tabindex="-1"></h1>
+          </div>
+        </section>
+        <nav class="stepper" aria-label="本课学习步骤"><button data-step="learn" class="step active"><span class="step-number">1</span><span>学一点<small>理解今天的知识</small></span></button><span class="step-line"></span><button data-step="practice" class="step"><span class="step-number">2</span><span>看例子<small>对照代码与讲解</small></span></button><span class="step-line"></span><button data-step="check" class="step"><span class="step-number">3</span><span>自己改<small>修正一道新题</small></span></button><span class="step-line"></span><button data-step="write" class="step"><span class="step-number">4</span><span>独立应用<small>独立写出代码</small></span></button></nav>
+        <div class="learning-grid">
+          <div class="main-column">
+            <section class="card lesson-card" aria-labelledby="content-title"><div class="card-kicker"><span class="book-icon" aria-hidden="true">▤</span><span id="content-kicker">今天学什么</span><span class="small-tag" id="topic-tag">输出文字</span></div><h2 id="content-title"></h2><div id="lesson-content"></div></section>
+            <section class="card code-card" aria-label="代码练习区"><div class="editor-toolbar"><div><span class="code-icon" aria-hidden="true">&lt;/&gt;</span><strong id="editor-heading">你的代码</strong><span class="file-tab">Main.java</span></div><div><span id="draft-status">已保存</span><button class="icon-button" id="reset-code" title="恢复本步骤的起始代码" aria-label="恢复本步骤的起始代码"><svg class="action-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5v6h6M4.4 11A8.1 8.1 0 1 1 6 17.5"/></svg></button></div></div><div class="editor-shell"><div class="frame-line">public class Main {<br>&nbsp;&nbsp;&nbsp;&nbsp;public static void main(String[] args) {</div><pre id="workshop-template" class="workshop-template hidden" aria-label="需要补全的代码片段"></pre><div class="editor-body"><div id="line-numbers" aria-hidden="true">3</div><label class="sr-only" for="code-editor">在 main 方法内编写输出语句</label><textarea id="code-editor" maxlength="16000" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="editor-note"></textarea></div><div class="frame-line">&nbsp;&nbsp;&nbsp;&nbsp;}<br>}</div></div><div id="java-input-section" class="program-input-section hidden"><label for="program-input">程序输入 <span>程序会读取这里的数字或文字。</span></label><textarea id="program-input" maxlength="2000" rows="2" placeholder="例如：18，然后换行写姓名" spellcheck="false"></textarea><p>运行会把代码和这里的输入发送到 Wandbox 在线代码运行服务。</p></div><div class="editor-footer"><span id="editor-note">教学语句练习器 · 无需安装环境</span><button class="primary" id="run-code"><span aria-hidden="true"><svg class="action-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5Z"/></svg></span> <span id="run-label">运行代码</span><kbd>Ctrl ↵</kbd></button><button class="secondary hidden" id="cancel-run" type="button">停止等待</button></div><div id="reset-notice" role="status" class="inline-notice hidden">已恢复起始代码。<button id="undo-reset">撤销重置</button></div><details class="scope-details"><summary>本课的检查方式</summary><p id="scope-copy">灰色几行是准备好的程序框架，只编辑中间区域。练习器支持 print、println、int 和 String 变量、代码块、整数运算、复合赋值与自增自减。这里只模拟课程中的常用写法，完整语法和编译请用本地 JDK。</p></details></section>
+            <section class="card output-card" aria-labelledby="output-title"><div class="output-toolbar"><h2 id="output-title"><span class="terminal-symbol" aria-hidden="true">›_</span> 运行结果</h2><span id="result-badge" class="result-badge">等待运行</span></div><div id="output-area" aria-live="polite"><div class="output-empty"><span aria-hidden="true">↳</span><p>尚未运行<small>点击“运行代码”，在这里看看结果。</small></p></div></div></section>
+            <div id="completion-area" aria-live="polite"></div>
+            <div class="lesson-bottom"><button id="toggle-mentor" class="mentor-toggle" type="button" aria-expanded="false" aria-controls="mentor-content"><svg class="action-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4.5 4.5h15a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-10L4 21v-3.5a1.5 1.5 0 0 1-1-1.4V6a1.5 1.5 0 0 1 1.5-1.5ZM8 9h8m-8 4h5"/></svg><span><span>星伴</span>答疑</span></button>
+              <span id="lesson-bottom-copy" role="status"></span><div class="next-actions"><button class="skip-lesson-button" id="skip-lesson" title="跳过时保留本课草稿，也可以回来补练">跳过本课</button><button class="primary next-lesson-button" id="next-step"><span>下一步：动手练习</span><span class="next-arrow" aria-hidden="true"><svg class="action-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></button></div></div>
+          </div>
+          <aside class="mentor-column" aria-label="本课辅助">
+            <div id="rail-pane">
+              <nav id="lesson-outline" aria-labelledby="outline-heading" hidden>
+                <h2 id="outline-heading">本课提纲</h2><ol></ol>
+              </nav>
+              <div id="mentor-content" hidden>
+                <section class="card mentor-card">
+                  <div class="mentor-heading"><h2 id="coach-title">星伴答疑</h2><button type="button" id="close-coach" aria-label="收起答疑"><svg class="action-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button></div>
+                  <div id="coach-messages" class="coach-messages" role="log" aria-label="学习教练的提示" aria-live="polite"></div><div class="coach-actions"><button id="hint-button"><span aria-hidden="true"><svg class="action-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 16c0-3-4-3.5-4-8a7 7 0 0 1 14 0c0 4.5-4 5-4 8ZM10 19h4m-3 3h2"/></svg></span><span id="hint-label">查看提示</span><span id="hint-level">0 / 3</span></button><button id="explain-button"><span aria-hidden="true"><svg class="action-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 1 0-18 9 9 0 1 1 0 18ZM9 9a3 3 0 0 1 6 0c0 2.5-3 2.5-3 5m0 2.5v.1"/></svg></span>换个方式讲<span aria-hidden="true"><svg class="action-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></span></button><button id="analyze-code"><span aria-hidden="true"><svg class="action-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7 3 12l5 5m8-10 5 5-5 5M14 4l-4 16"/></svg></span>解析我写的代码<span aria-hidden="true"><svg class="action-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></span></button></div>
+                  <div id="coach-quote" hidden>
+                    <div><span id="coach-quote-label">引用原文</span><blockquote id="coach-snippet" tabindex="0"></blockquote></div>
+                    <button id="remove-quote" type="button" aria-label="移除引用" title="移除引用"><svg class="action-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
+                  </div>
+                  <form id="coach-form"><label class="sr-only" for="coach-question">询问本课知识点</label><span id="coach-key-tip" class="sr-only">按回车发送，Shift 加回车换行。</span><div class="question-box"><textarea rows="1" id="coach-question" required maxlength="2000" placeholder="输入本课的问题…" autocomplete="off" aria-describedby="coach-key-tip"></textarea><button type="submit" aria-label="发送知识点问题"><span class="quote-send" aria-hidden="true">讲解</span><svg class="action-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></button></div></form><p class="coach-disclosure">正在检查星伴连接…</p></section>
+              </div>
+            </div>
+            <div id="reading-links">
+              <details class="course-files"><summary>讲义与资料</summary>
+                <section class="card learning-tools" aria-label="学习说明与资料"><button class="resources-button" id="open-resources" type="button">学习说明与资料 <span aria-hidden="true"><svg class="action-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></span></button></section>
+              </details>
+            </div>
+          </aside>
+        </div>
+        <footer class="page-footer"><span>✦ 仰望星空 · 好奇有方向，学习有回响</span><span></span></footer>
+      </main>
+    </div>
+  </div>
+  <dialog id="coach-sheet" aria-labelledby="coach-title"></dialog>
+  <dialog id="info-dialog" aria-labelledby="dialog-title"><div class="dialog-header"><h2 id="dialog-title">学习说明</h2><button id="close-dialog" class="icon-button" aria-label="关闭说明">×</button></div><div id="dialog-body"></div></dialog>
+  <noscript>这个互动工作台需要 JavaScript。请在浏览器中启用 JavaScript 后再打开。</noscript>
+</body>
+</html>

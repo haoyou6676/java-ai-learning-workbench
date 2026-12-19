@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 640" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="night" x2=".1" y2="1"><stop stop-color="#040b1b"/><stop offset=".58" stop-color="#10233b"/><stop offset="1" stop-color="#20414c"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#78b9be" stop-opacity=".28"/><stop offset=".5" stop-color="#427b91" stop-opacity=".15"/><stop offset="1" stop-color="#2b567c" stop-opacity="0"/></radialGradient>
+    <linearGradient id="river" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#62aaa9" stop-opacity="0"/><stop offset=".35" stop-color="#65b6bb" stop-opacity=".32"/><stop offset=".65" stop-color="#839bc7" stop-opacity=".27"/><stop offset="1" stop-color="#787ba9" stop-opacity=".05"/></linearGradient>
+    <linearGradient id="ridge" x2="0" y2="1"><stop stop-color="#172d3a"/><stop offset="1" stop-color="#0d1c2b"/></linearGradient>
+    <linearGradient id="near" x2="0" y2="1"><stop stop-color="#091728"/><stop offset="1" stop-color="#050d1c"/></linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="35"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+  <path fill="url(#night)" d="M0 0h1600v640H0z"/>
+  <ellipse cx="1150" cy="410" rx="630" ry="270" fill="url(#glow)"/>
+  <g filter="url(#blur)" fill="none" stroke-linecap="round">
+    <path d="M745 650C1155 440 886 239 1410-80" stroke="url(#river)" stroke-width="210"/>
+    <path d="M955 600C1180 337 1115 217 1380-30" stroke="#97c7c9" stroke-opacity=".1" stroke-width="42"/>
+    <path d="M1030 575C1185 355 975 206 1220-50" stroke="#667cb7" stroke-opacity=".14" stroke-width="70"/>
+  </g>
+  <g fill="none" stroke-linecap="round" filter="url(#soft)">
+    <path d="M927 544C1100 386 1055 323 1142 221S1250 77 1345-19" stroke="#a5c2ce" stroke-opacity=".1" stroke-width="14"/>
+    <path d="M1014 487C1169 312 1060 240 1254 54" stroke="#b7b2d0" stroke-opacity=".08" stroke-width="24"/>
+  </g>
+  <g fill="#dce8ef" opacity=".7">
+    <circle cx="48" cy="86" r="1"/><circle cx="124" cy="239" r="1"/><circle cx="197" cy="48" r="1.2"/><circle cx="239" cy="159" r=".8"/><circle cx="297" cy="302" r="1.1"/><circle cx="337" cy="94" r="1"/><circle cx="405" cy="224" r=".9"/><circle cx="452" cy="45" r="1"/><circle cx="494" cy="171" r="1.4"/><circle cx="548" cy="338" r="1"/><circle cx="581" cy="106" r="1.2"/><circle cx="632" cy="241" r=".8"/><circle cx="684" cy="36" r="1"/><circle cx="734" cy="149" r="1.2"/><circle cx="776" cy="321" r=".8"/><circle cx="834" cy="65" r="1.3"/><circle cx="863" cy="215" r="1.1"/><circle cx="927" cy="152" r="1.4"/><circle cx="980" cy="48" r="1"/><circle cx="1022" cy="281" r="1"/><circle cx="1076" cy="114" r="1.4"/><circle cx="1110" cy="370" r="1.2"/><circle cx="1171" cy="245" r=".8"/><circle cx="1224" cy="83" r="1.2"/><circle cx="1282" cy="322" r="1.2"/><circle cx="1339" cy="167" r="1.6"/><circle cx="1394" cy="50" r="1"/><circle cx="1450" cy="267" r="1.2"/><circle cx="1525" cy="131" r="1.4"/><circle cx="1572" cy="363" r="1"/>
+    <circle cx="89" cy="327" r=".7"/><circle cx="162" cy="141" r=".6"/><circle cx="275" cy="61" r=".7"/><circle cx="367" cy="365" r=".7"/><circle cx="441" cy="293" r=".6"/><circle cx="539" cy="263" r=".8"/><circle cx="655" cy="146" r=".7"/><circle cx="714" cy="379" r=".7"/><circle cx="801" cy="254" r=".8"/><circle cx="905" cy="347" r=".7"/><circle cx="936" cy="84" r=".6"/><circle cx="1006" cy="180" r=".6"/><circle cx="1048" cy="26" r=".6"/><circle cx="1087" cy="213" r=".9"/><circle cx="1145" cy="50" r=".7"/><circle cx="1189" cy="313" r=".8"/><circle cx="1264" cy="212" r=".7"/><circle cx="1318" cy="44" r=".7"/><circle cx="1378" cy="294" r=".7"/><circle cx="1426" cy="377" r=".6"/><circle cx="1495" cy="54" r=".7"/><circle cx="1558" cy="230" r=".8"/>
+  </g>
+  <g fill="#c6d9e6" opacity=".38">
+    <circle cx="1085" cy="435" r=".7"/><circle cx="1099" cy="320" r=".9"/><circle cx="1117" cy="285" r=".5"/><circle cx="1131" cy="402" r=".7"/><circle cx="1142" cy="170" r=".6"/><circle cx="1165" cy="355" r=".5"/><circle cx="1180" cy="197" r=".8"/><circle cx="1201" cy="270" r=".6"/><circle cx="1212" cy="154" r=".9"/><circle cx="1231" cy="188" r=".6"/><circle cx="1245" cy="116" r=".6"/><circle cx="1260" cy="69" r=".7"/><circle cx="1275" cy="154" r=".5"/><circle cx="1292" cy="95" r=".8"/><circle cx="1307" cy="25" r=".6"/><circle cx="1321" cy="123" r=".5"/><circle cx="1344" cy="78" r=".7"/>
+    <circle cx="979" cy="458" r=".6"/><circle cx="1033" cy="386" r=".7"/><circle cx="1062" cy="357" r=".5"/><circle cx="1123" cy="229" r=".8"/><circle cx="1174" cy="112" r=".6"/><circle cx="1250" cy="37" r=".5"/><circle cx="1288" cy="248" r=".5"/><circle cx="1313" cy="201" r=".6"/><circle cx="1354" cy="14" r=".8"/><circle cx="1395" cy="118" r=".5"/>
+  </g>
+  <g fill="none" stroke="#c1d8e6" stroke-width=".7" opacity=".16">
+    <path d="M1339 167l55-117 131 81-75 136"/>
+    <circle cx="1394" cy="50" r="5"/><circle cx="1339" cy="167" r="5"/>
+  </g>
+  <path d="M0 523l94-29 59 12 92-55 104 54 90-28 90 39 86-27 54 12 94-64 58 22 77-58 78 32 91-57 52 22 100-61 53 24 94-18 122 72 117-29v229H0z" fill="url(#ridge)"/>
+  <path d="M0 536l133-13 79 30 116-18 134 39 119-19 101 34 109-9 109-56 95 20 93-30 92 21 104-9 89 33 227-28v109H0z" fill="#0c1b2b"/>
+  <path d="M0 593l145-17 100 23 162-12 145 34 179-16 122 9 120-34 100 16 137-41 165 13 225-22v94H0z" fill="url(#near)"/>
+  <path d="M1210 555l41 10 47-7 77 10" fill="none" stroke="#5d7b89" stroke-width=".7" opacity=".3"/>
+</svg>

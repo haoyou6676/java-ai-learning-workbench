@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" fill="none" stroke="#f0d5a0" stroke-width="1">
+  <!-- An illustrative section of a brass planisphere, not a coordinate reference. -->
+  <defs>
+    <path id="glint" d="M0-12C1-2 2-1 10 0 2 1 1 2 0 12-1 2-2 1-10 0-2-1-1-2 0-12Z" fill="#ffdb91" stroke="none"/>
+    <g id="mark"><circle r="1.7" fill="#b0f9ff" stroke="none"/><circle r="4.2" stroke-width=".7" opacity=".62"/></g>
+    <pattern id="stars" width="191" height="137" patternUnits="userSpaceOnUse">
+      <path stroke="#bbebff" stroke-linecap="round" d="M14 21h.5M56 42h.5M178 133h.5M133 14h.5M72 84h.5M125 104h.5M171 45h.5M4 97h.5M94 119h.5M56 133h.5M109 49h.5M123 58h.5M75 5h.5M160 100h.5"/>
+    </pattern>
+  </defs>
+  <g stroke="#96dfff" opacity=".45" stroke-width=".75">
+    <circle cx="345" cy="147" r="101"/>
+    <circle cx="345" cy="147" r="138"/>
+    <circle cx="345" cy="147" r="143" stroke-width="6" stroke-dasharray=".8 7.52"/>
+    <circle cx="345" cy="147" r="149" stroke-width="1.1"/>
+    <circle cx="345" cy="147" r="202"/>
+    <ellipse cx="345" cy="147" rx="265" ry="90" transform="rotate(-18 345 147)"/>
+    <path d="M345 0v300M82 147h518M248 0l194 294M111 265 579 29M33 24Q305 192 565 259" stroke-dasharray="3 5"/>
+    <path d="M0 223Q303 241 600 34M146 69Q320 56 563 162"/>
+  </g>
+  <path stroke-width="1.15" stroke-opacity=".96" d="m106 198 75-36 49 8 57-37 58 14 71-52 37 75-108-23"/>
+  <use href="#mark" x="106" y="198"/><use href="#glint" x="181" y="162"/><use href="#mark" x="230" y="170"/><use href="#mark" x="287" y="133"/>
+  <g transform="translate(345 147)"><circle r="19" stroke-width=".6" opacity=".45"/><circle r="13" stroke-width=".8"/><path d="M-25 0h9m32 0h9M0-25v10m0 30v10"/><use href="#glint" transform="scale(1.4)"/></g>
+  <use href="#mark" x="416" y="95"/><use href="#glint" x="453" y="170"/>
+  <use href="#glint" transform="translate(253 62) scale(.55)"/><use href="#glint" transform="translate(297 224) scale(.6)"/><use href="#glint" transform="translate(520 115) scale(.6)"/>
+  <path fill="url(#stars)" stroke="none" opacity=".7" d="M0 0h600v300H0z"/>
+</svg>

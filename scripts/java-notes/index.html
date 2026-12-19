@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Java 知识库 · 仰望星空</title>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<a href="#read" class="skip">跳到正文</a>
+<aside id="panel" aria-label="课程目录与搜索">
+  <div class="brand"><span class="star" aria-hidden="true">✦</span><div>仰望星空<span class="caption">JAVA　/　离线知识库</span></div><button type="button" id="menu" aria-expanded="false" aria-controls="drawer">目录与搜索</button></div>
+  <div id="drawer">
+    <div class="tools">
+      <label class="search"><span class="glass" aria-hidden="true"></span><input name="search" id="search" autocomplete="off" type="search" placeholder="搜索术语、原句、课名" aria-label="搜索术语、原句、课名"><button id="clear" type="button" aria-label="清空搜索" hidden>×</button></label>
+      <p id="status" role="status"></p>
+    </div>
+    <nav id="nav" aria-label="课时和命中段落"></nav>
+    <p class="footnote">按 <kbd>/</kbd> 搜索　<kbd>Enter</kbd> 打开首条</p>
+  </div>
+</aside>
+<main id="read" tabindex="-1">
+  <noscript>请在浏览器中启用 JavaScript 阅读，或直接打开资料包里的 Markdown 讲义。</noscript>
+  <header><span id="path"></span><div class="actions">
+    <button id="mode" type="button" aria-label="夜间阅读" aria-pressed="false">夜间</button>
+    <button id="print" type="button">打印本节</button>
+  </div></header>
+  <article id="lesson"></article>
+  <footer>仰望星空　✦　离线查阅版 · 选择只保留在当前页面，不计入网站进度。完整改错练习与本地实验见配套讲义。</footer>
+</main>
+<a href="#" id="return" hidden>返回刚才的题目 ↑</a>
+<script type="application/json" id="data">{{COURSE}}</script>
+<script>{{SCRIPT}}</script>
+</body></html>

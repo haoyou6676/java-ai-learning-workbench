@@ -1,0 +1,58 @@
+/* Locally hosted morning and starry skies, sharing the existing day/night preference. */
+.home-page .site-nav>.nav-links{margin-left:auto}
+.home-page .theme-toggle{display:grid;place-items:center;flex:none;width:36px;height:36px;border:1px solid var(--line);border-radius:9px;padding:0;background:transparent;color:#5e625f;font-size:0;cursor:pointer}
+.home-page .theme-toggle::after{content:'';width:17px;height:17px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M16.5 11.5A7 7 0 0 1 8.5 3.5a7 7 0 1 0 8 8Z' fill='none' stroke='black' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.home-page .theme-toggle:hover{background:var(--paper)}
+:root[data-theme=day]{--ink:#302b27;--muted:#6d6258;--line:#d7cab9;--paper:#f8f0e5;background:#fbf6ee}
+[data-theme=day] .home-page{--blue:#705d3e;background:transparent;color:var(--ink)}
+[data-theme=day] .home-page::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:#fbf6ee url('/home-morning-v1.webp') center/cover no-repeat}
+[data-theme=day] .home-page::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 48% 42%,#fffaf075,transparent 75%),linear-gradient(0deg,#fff8ec42,#fffbf130)}
+[data-theme=day] .home-page :is(main,.site-footer){position:relative;z-index:1}
+[data-theme=day] .home-page .site-header{background:transparent;border:0}
+[data-theme=day] .home-page .site-brand>svg{fill:#927747}
+[data-theme=day] .home-page .theme-toggle{color:#705d3e;border-color:transparent;border-radius:50%}
+[data-theme=day] .home-page .theme-toggle:hover{background:#8f724012}
+[data-theme=day] .home-page .hero-description{color:var(--muted)}
+[data-theme=day] .home-page .site-footer{background:#f9f1e6ed}
+[data-theme=day] .home-page .footer-inner{color:var(--muted)}
+[data-theme=day] .home-page .footer-inner>p:first-child{color:#4b4238}
+[data-theme=day] .home-page .footer-bottom{border-color:var(--line)}
+[data-theme=day] ::-webkit-scrollbar-thumb{background:#9a866e}
+[data-theme=day] ::-webkit-scrollbar-track{background:#fbf6ee}
+:root[data-theme=night]{--ink:#f2f5fc;--muted:#c9d4e6;--line:#5a6e89;--paper:#263a54;--blue:#c8def2;color-scheme:dark;background:#20354e}
+[data-theme=night] .home-page{--blue:#c8def2;background:transparent;color:var(--ink)}
+[data-theme=night] .home-page::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:#263b58 url('/workspace-galaxy-v3.webp') center/cover no-repeat}
+[data-theme=night] .home-page::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 45% 42%,#152c4aa3,transparent 90%),linear-gradient(0deg,#1e344c99,#20304c73)}
+[data-theme=night] .home-page :is(main,.site-footer){position:relative;z-index:1}
+[data-theme=night] .home-page .site-header{background:transparent;border:0}
+[data-theme=night] .home-page .site-brand>svg{fill:#e2d2b0}
+.home-page .site-nav>.nav-links{gap:28px}
+[data-theme=night] .home-page .nav-links>a{color:#d8e2f1}
+[data-theme=night] .home-page .nav-links>a:hover{color:#fff}
+[data-theme=night] .home-page .theme-toggle{color:#dbe7f5;border-color:transparent;border-radius:50%}
+[data-theme=night] .home-page .theme-toggle:hover{background:#dbe7f114}
+[data-theme=night] .home-page .skip-link{background:#263a54;color:var(--ink)}
+[data-theme=night] .home-page .theme-toggle::after{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke='black' stroke-width='1.3' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='3.5'/%3E%3Cpath d='M10 1v2m0 14v2M1 10h2m14 0h2M3.6 3.6 5 5m10 10 1.4 1.4M3.6 16.4 5 15M15 5l1.4-1.4'/%3E%3C/g%3E%3C/svg%3E")}
+[data-theme=night] .home-page .hero-description{color:var(--muted)}
+[data-theme=night] .home-page .intent-form,[data-theme=night] .home-page .intent-form:focus-within{background:#263a54f5;border-color:#7186a2}
+[data-theme=night] .home-page .intent-form:focus-within{border-color:#c2d7ed;outline-color:#b6d1ed38}
+[data-theme=night] .home-page .intent-form label{color:#e0e9f5}
+[data-theme=night] .home-page .intent-form label svg{fill:#dbccaa}
+[data-theme=night] .home-page .intent-form textarea{background:transparent;border-color:transparent;color:var(--ink);caret-color:#d9e7fa}
+[data-theme=night] .home-page .intent-form textarea::placeholder{color:#c1cde0}
+[data-theme=night] .home-page .intent-toolbar>span{color:var(--muted)}
+[data-theme=night] .home-page .intent-entry button{background:#e8eff9;color:#20344e}
+[data-theme=night] .home-page .intent-entry button:hover{background:#fff}
+[data-theme=night] .home-page .intent-entry button:disabled{opacity:.55}
+[data-theme=night] .home-page .intent-error{color:#ffd1c5}
+[data-theme=night] .home-page .study-entry-links{color:var(--muted)}
+[data-theme=night] .home-page .study-entry-links .exam-featured{color:#ead7ae}
+[data-theme=night] .home-page .study-entry-links a:hover,[data-theme=night] .home-page .subject-topics button:active{color:#fff}
+[data-theme=night] .home-page .site-footer{background:#20344ef2}
+[data-theme=night] .home-page .footer-inner,[data-theme=night] .home-page .footer-inner>p:first-child{color:var(--muted)}
+[data-theme=night] .home-page .footer-bottom{border-color:var(--line)}
+[data-theme=night] .home-page :focus-visible{outline-color:#c7ddf4}
+[data-theme=night] ::selection{background:#526d91;color:#fff}
+[data-theme=night] ::-webkit-scrollbar-thumb{background:#6a7f9c}
+[data-theme=night] ::-webkit-scrollbar-track{background:#20354e}
+@media(max-width:600px){.home-page .site-brand{order:0}.home-page .theme-toggle{order:1;margin-left:auto;width:34px;height:34px}.home-page .site-nav>.nav-links{order:2;gap:8px}[data-theme] .home-page::before{background-position:60% center}}

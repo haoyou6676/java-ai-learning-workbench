@@ -1,0 +1,23 @@
+{
+  "name": "yangwang-xingkong-study",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test.mjs && node curriculum-test.mjs && node java-journey.test.mjs && node programming.test.mjs && node python-study.test.mjs && node python-journey.test.mjs && node c-study.test.mjs && node c-journey.test.mjs && node javascript-study.test.mjs && node javascript-journey.test.mjs && node sql-study.test.mjs && node sql-journey.test.mjs && node typescript-study.test.mjs && node typescript-journey.test.mjs && node go-study.test.mjs && node go-journey.test.mjs && node cpp-study.test.mjs && node csharp-study.test.mjs && node rust-study.test.mjs && node lesson-map.test.mjs && node game-test.mjs && node tutor-server.test.mjs && node interactive-lab.test.mjs && node reader-flow.test.mjs && node reading-focus.test.mjs && node dist/sky.js && node dist/theme.js && node dist/login.js && node dist/landing.js && node dist/prepare.js && node dist/dashboard.js && node dist/ai.js && node dist/explore.js && node dist/course-outline.js && node worker/api.test.mjs && node worker/lesson-speed.test.mjs && node worker/framework.test.mjs && node worker/textbooks.test.mjs && node worker/workspace.test.mjs && node worker/revision.test.mjs && node worker/study-catalog.test.mjs",
+    "test:runner": "node worker/code-runner.test.mjs",
+    "build": "node scripts/build-worker.mjs",
+    "db:local": "wrangler d1 migrations apply DB --local",
+    "start": "wrangler dev --port 4175",
+    "start:static": "node preview.mjs",
+    "start:ai": "node tutor-server.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.3",
+    "wrangler": "4.151.3"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}
+
+

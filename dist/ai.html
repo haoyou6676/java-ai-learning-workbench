@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <link rel="stylesheet" href="/motion.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101e36">
+  <meta name="description" content="仰望星空自主学习研究原型：说出学习目标，与星伴一起诊断基础、查找资料、逐步学习。">
+  <title>自主学习 · 仰望星空</title>
+  <link rel="icon" href="/favicon.svg">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/ai.css">
+  <script type="module" src="/ai.js"></script>
+  <script type="module" src="/sky.js"></script>
+<link rel="stylesheet" href="/typography.css">
+  <link rel="stylesheet" href="/site-system.css">
+</head>
+<body class="site-interior">
+  <a class="skip" href="#learning-goal">跳到学习目标</a>
+  <header class="topbar">
+    <a class="brand" href="/"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="m16 2 3.7 10.3L30 16l-10.3 3.7L16 30l-3.7-10.3L2 16l10.3-3.7Z"/></svg><span class="brand-label"><span class="brand-cn">仰望星空</span><small class="brand-en">LOOK UP · LEARN ON</small></span></a>
+    <nav aria-label="学习导航"><a href="/dashboard.html">我的学习记录</a><a href="/learn.html">课程工作台 <span aria-hidden="true">↗</span></a><span class="mode">自主学习</span><button class="theme-toggle" type="button" aria-label="切换日间与夜览模式" aria-pressed="false">日间 / 夜览</button><button class="sky-toggle" type="button" aria-pressed="true" aria-label="暂停星空动效">星空动效 · 开</button></nav>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="sky-vista" aria-hidden="true"></div>
+      <div class="intro-copy"><span class="eyebrow"><span aria-hidden="true">✦</span> 自主学习 · 以好奇为坐标</span><h1 id="page-title">仰望星空，<br>从你的好奇开始。</h1><p>说出你想学的，让星伴了解你的起点。<br class="wide-break">一起查找资料、理解知识，再亲手试一试。</p></div>
+      <ol class="learning-steps" aria-label="自主学习过程"><li><span>01</span>说出目标</li><li><span>02</span>找到起点</li><li><span>03</span>理解与练习</li></ol>
+    </section>
+    <div class="service-bar" role="status"><span class="status-dot" id="status-dot" aria-hidden="true"></span><span id="service-status">正在连接星伴…</span><button id="check-service" class="text-button" type="button">重新连接</button></div>
+    <p id="storage-note" class="notice" role="status" hidden></p>
+    <div class="learning-layout">
+      <div class="main-column">
+        <section class="card goal-card" aria-labelledby="goal-heading">
+          <div class="section-heading"><div><span class="section-label">01 / 你的起点</span><h2 id="goal-heading">今天想学会什么？</h2></div><button id="new-session" class="text-button" type="button">开始新学习 <span aria-hidden="true">↗</span></button></div>
+          <form id="goal-form">
+            <label for="learning-goal">学习目标 <span>尽量具体到一个问题或一件想做成的事</span></label>
+            <textarea id="learning-goal" name="goal" rows="3" maxlength="2000" required placeholder="例如：我想看懂论文里的置信区间，并能解释一张研究结果图。"></textarea>
+            <div class="field-caption"><span>可以从任何感兴趣的学科开始。</span><span id="goal-count">0 / 2000</span></div>
+            <label for="learning-background">目前基础 <span>学过什么、哪里不懂、之前怎样尝试过</span></label>
+            <textarea id="learning-background" name="background" rows="3" maxlength="4000" placeholder="例如：了解平均数和标准差，还分不清置信区间与概率的关系。"></textarea>
+            <div class="field-caption"><span>不确定也没关系，星伴会继续询问。</span><span id="background-count">0 / 4000</span></div>
+            <div class="goal-actions"><label class="time-field" for="learning-minutes">这次可用时间<div><input id="learning-minutes" name="minutes" type="number" min="5" max="240" step="1" value="25" required inputmode="numeric"><span>分钟</span></div></label><button id="start-learning" class="primary" type="submit" disabled>请星伴先了解我 <span aria-hidden="true">→</span></button></div>
+            <p id="goal-note" class="small-note">提交后，你的目标、基础和作答会发送至教学模型与检索服务，并保存在账号学习记录中。请勿填写姓名、联系方式等个人敏感信息。</p>
+          </form>
+        </section>
+        <section class="card conversation-card" aria-labelledby="conversation-heading">
+          <div class="section-heading"><div><span class="section-label">02 / 一起往前走</span><h2 id="conversation-heading">和星伴交流</h2></div><span id="session-note" class="session-note">尚未开始</span></div>
+          <div id="conversation" class="conversation" role="log" tabindex="0" aria-label="自主学习对话" aria-live="polite" aria-relevant="additions text">
+            <div id="conversation-empty" class="empty-state"><span aria-hidden="true">✧</span><h3>先了解，再开始</h3><p>填写上方的目标和基础。你不需要一次想清楚所有问题，<br>也可以在交流中告诉星伴：这里我还没明白。</p></div>
+          </div>
+          <div id="request-notice" class="request-notice" role="status" hidden><p id="request-message"></p><div><button id="retry-request" class="secondary" type="button" hidden>重新尝试</button><button id="cancel-request" class="secondary" type="button" hidden>停止等待</button></div></div>
+          <form id="message-form" class="message-form"><label for="learning-message">你的回答或新问题</label><textarea id="learning-message" name="message" rows="3" maxlength="4000" placeholder="写下你的理解、尝试，或告诉星伴哪一步卡住了。" disabled></textarea><div class="compose-actions"><span class="small-note">星伴的解释可能有误，请结合来源核对。</span><button id="send-message" class="primary" type="submit" disabled>发送 <span aria-hidden="true">↑</span></button></div></form>
+        </section>
+      </div>
+      <aside class="side-column" aria-label="资料与学习记录">
+        <section class="card source-card" aria-labelledby="sources-heading"><div class="mentor-heading"><div class="mentor-avatar" aria-hidden="true">✦</div><div><h2>星伴 · 你的学习伙伴</h2><p>一起弄明白，也一起动手试</p></div></div><span class="section-label">查得到，才方便核对</span><h2 id="sources-heading">本次检索资料</h2><p id="sources-empty" class="small-note">首次交流时检索参考资料；如果检索不可用，会明确说明。</p><ul id="sources-list" class="sources-list"></ul><p class="source-disclosure">这里只列出实际检索返回的网页。来源不等于结论正确，仍需核对原文与适用条件。</p></section>
+        <section class="card record-card" aria-labelledby="record-heading"><span class="section-label">把尝试留下来</span><h2 id="record-heading">这次学习的记录</h2><p class="small-note">对话由学习服务保存。本浏览器记住当前会话入口、输入草稿及尚未确认完成的请求，方便刷新后继续或重试。</p><div class="record-actions"><button id="refresh-session" class="secondary" type="button" disabled>刷新记录 <span aria-hidden="true">↻</span></button><button id="export-session" class="secondary" type="button" disabled>导出本次记录 <span aria-hidden="true">↓</span></button></div><p class="record-disclosure">导出的是学习过程记录，不能作为学习效果或已经掌握的证明。</p></section>
+        <div class="gentle-note"><span aria-hidden="true">✦</span><p>不急着说“我会了”。<br>换个问题，自己试一试。</p></div>
+      </aside>
+    </div>
+    <footer><span>✦ 仰望星空 · 让好奇抵达更远的地方</span><span>自主学习研究原型</span></footer>
+  </main>
+  <dialog id="new-session-dialog" aria-labelledby="new-session-heading"><h2 id="new-session-heading">开始一段新的学习？</h2><p>你将离开当前会话。建议先导出本次记录，便于以后查阅；当前会话不会被新会话覆盖。</p><label class="keep-draft"><input id="keep-draft" type="checkbox" checked>保留当前目标与输入作为草稿</label><div class="dialog-actions"><button id="dismiss-new-session" class="secondary" type="button">继续当前学习</button><button id="confirm-new-session" class="primary" type="button">开始新学习</button></div></dialog>
+  <noscript>自主学习页面需要 JavaScript。请启用后重试；你也可以返回课程工作台查看已有课程。</noscript>
+</body>
+</html>

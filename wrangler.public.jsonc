@@ -1,0 +1,17 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "yangwang-xingkong",
+	"account_id": "8050380b1f478a329bce77b725be1d70",
+	"main": "dist/server/index.js",
+	"compatibility_date": "2026-10-24",
+	"compatibility_flags": ["nodejs_compat"],
+	"workers_dev": true,
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "yangwang-xingkong-public",
+			"migrations_dir": "drizzle",
+			"database_id": "2c43d32e-c0dd-4da2-9d61-b904d398a90c"
+		}
+	]
+}

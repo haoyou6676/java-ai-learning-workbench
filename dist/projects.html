@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <link rel="stylesheet" href="/motion.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f6f2">
+  <meta name="description" content="仰望星空学习作品：分享编程项目的思路、知识、代码与演示链接，让课程学习留下自己的成果。">
+  <title>学习作品 · 仰望星空</title><link rel="icon" href="/favicon.svg"><script src="/theme.js"></script>
+  <link rel="stylesheet" href="/brand.css"><link rel="stylesheet" href="/programming.css"><link rel="stylesheet" href="/projects.css"><link rel="stylesheet" href="/typography.css">
+  <script type="module" src="/projects.js"></script>
+  <link rel="stylesheet" href="/site-system.css">
+</head>
+<body class="academy-page projects-page site-interior" data-project-view="gallery">
+  <div class="projects-scenery" aria-hidden="true"></div>
+  <a class="academy-skip" href="#project-content">跳到作品</a>
+  <header class="academy-header"><a class="academy-brand" href="/" aria-label="仰望星空首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 2 3.7 10.3L30 16l-10.3 3.7L16 30l-3.7-10.3L2 16l10.3-3.7Z"/></svg>仰望星空</a><nav aria-label="作品导航"><a href="/explore.html?new=programming">生成课程</a><a href="/projects.html" id="public-projects-link">作品广场</a><a href="/projects.html?view=mine" id="my-projects-link">我的作品</a></nav><button class="theme-toggle" type="button" aria-label="切换日间与星空夜览">切换外观</button></header>
+  <main class="academy-shell projects-shell">
+    <section class="projects-hero" aria-labelledby="projects-title">
+      <div class="projects-heading"><div><h1 id="projects-title">作品广场</h1><p id="projects-description">看见别人怎样把知识用进项目，也留下自己的学习成果。</p></div><a href="/projects.html?new=1" class="academy-start" id="new-project-link">发布我的作品 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+    </section>
+    <section class="projects-collection" aria-label="作品内容">
+      <p id="projects-status" class="projects-status" role="status">正在读取作品…</p><div id="project-content"></div>
+      <div class="projects-course-link"><p>遇到了想学会的知识？从这里继续。</p><a href="/explore.html?new=programming">生成我的系统课程 →</a></div>
+    </section>
+  </main>
+  <footer class="academy-footer"><span>仰望星空，脚踏实地。</span><a href="/">返回首页</a></footer>
+  <template id="project-editor-template"><form id="project-editor" class="project-editor">
+    <div class="project-fields"><label>作品名称<input name="title" required maxlength="120" placeholder="例如：用 Java 写的图书借阅小程序"></label><label>展示名<input name="author_name" required maxlength="40" autocomplete="nickname" placeholder="公开显示的名字或昵称"></label></div>
+    <label>编程语言<select name="language" aria-label="编程语言" required></select></label>
+    <label>作品介绍<textarea name="summary" rows="4" required maxlength="2000" placeholder="它解决什么问题？怎样使用？你完成了哪些部分？"></textarea></label>
+    <label>这个作品用到了哪些知识？<textarea name="learning_goal" rows="3" required maxlength="800" placeholder="例如：类与对象、集合、文件读写，以及我怎样检查边界情况。"></textarea></label>
+    <div class="project-fields"><label>演示链接（可选）<input name="demo_url" type="url" maxlength="1500" placeholder="https://你的演示地址"></label><label>源码链接（可选）<input name="source_url" type="url" maxlength="1500" placeholder="https://gitee.com/… 或其他源码地址"></label></div>
+    <details class="project-code-editor"><summary>添加代码（可选）</summary><label>作品代码<textarea name="code" rows="15" maxlength="16000" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="粘贴希望公开展示的代码"></textarea></label><p>代码只作展示，不会在站内自动执行。代码、演示链接或源码链接至少提供一项即可发布。</p></details>
+    <p class="project-visibility">保存草稿仅自己可见。点击发布后，作品介绍、展示名、知识说明、代码与链接将公开；邮箱和学习记录不会一起发布。</p>
+    <p id="project-form-message" class="projects-status" role="status"></p><div class="project-form-actions"><button id="project-publish" type="submit" class="project-primary">发布到作品广场</button><button id="project-save" type="button" class="project-secondary">保存草稿</button><a href="/projects.html?view=mine">回到我的作品</a></div>
+  </form></template>
+  <noscript>请启用 JavaScript 查看和管理作品。<a href="/">返回课程生成首页</a>。</noscript>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <link rel="stylesheet" href="/motion.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#070a1c">
+  <meta name="description" content="仰望星空，按你的目标与基础生成系统编程课程：先确认完整目录，再逐章学习讲解、例子与练习，最后用自己的作品巩固所学。">
+  <title>仰望星空 · 开拓未抵之境</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <script src="./theme.js"></script>
+  <link rel="preload" href="/assets/noto-serif-sc-home.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./entrance.css">
+  <link rel="stylesheet" href="./typography.css">
+  <link rel="stylesheet" href="/programming.css">
+  <link rel="stylesheet" href="/site-system.css">
+  <link rel="stylesheet" href="./home.css?v=atlas-20261214">
+  <script type="module" src="./landing.js"></script>
+</head>
+<body class="home-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="主导航">
+      <a class="site-brand" href="/" aria-label="仰望星空首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 2 3.7 10.3L30 16l-10.3 3.7L16 30l-3.7-10.3L2 16l10.3-3.7Z"/></svg><span>仰望星空</span></a>
+      <div class="nav-links"><a href="/workspace.html">学习工作台</a><a href="/projects.html">作品广场</a><a href="#route">怎样生成</a><a href="/dashboard.html">我的学习</a><a class="nav-login" href="/login.html">登录<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a></div>
+      <details class="home-mobile-menu"><summary>菜单</summary><div class="mobile-nav-links"><a href="/workspace.html">学习工作台</a><a href="/projects.html">作品广场</a><a href="#route">怎样生成</a><a href="/dashboard.html">我的学习</a><a href="/login.html">登录账号</a></div></details>
+      <button class="theme-toggle" type="button" aria-label="切换为日间外观" title="日间 / 星空外观">切换外观</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="home-title">
+      <div class="hero-stage" aria-hidden="true">
+        <div class="hero-beam"></div>
+      </div>
+      <div class="continuation-sky sky-route" aria-hidden="true"></div>
+      <div class="continuation-sky sky-courses" aria-hidden="true"></div>
+      <div class="continuation-sky sky-closing" aria-hidden="true"></div>
+      <div class="hero-veil" aria-hidden="true"></div>
+
+      <div class="hero-inner shell">
+        <h1 id="home-title">仰望星空，<span class="title-line">开拓未抵之境</span></h1>
+        <p class="hero-lead">说出你想学会什么。先看清一门课的全貌，再一章一章学下去，直到能独立做出来。</p>
+
+        <div class="intent-space">
+          <form id="intent-form" class="intent-form">
+            <div class="intent-label">
+              <label for="intent-goal">你想系统学习什么？</label>
+              <span id="intent-count" hidden></span>
+              <kbd id="intent-shortcut"></kbd>
+              <button id="intent-undo" type="button" hidden>恢复原文</button>
+            </div>
+            <div class="intent-entry">
+              <textarea id="intent-goal" name="goal" aria-describedby="intent-help intent-error intent-count" rows="2" maxlength="2000" required placeholder="例如：学 Java，做个图书管理系统。"></textarea>
+              <div class="intent-toolbar">
+                <div class="course-prompts" role="group" aria-label="课程目标示例">
+                  <span>示例</span>
+                  <button type="button" data-learning-goal="我想从零系统学习Java，先学基础语法，再学习面向对象、常用类库和项目实践，最终独立完成一个图书管理项目。">零基础学 Java</button>
+                  <button type="button" data-learning-goal="我想系统学习Python，从变量、判断、循环和数据结构开始，逐步写出自己的文件整理与数据统计工具。">Python 小工具</button>
+                  <button type="button" data-learning-goal="我想系统网页开发，先学HTML、CSS和JavaScript基础，再逐步完成一个可操作的学习记录网站。">网页开发</button>
+                </div>
+                <button id="intent-submit" type="submit">生成我的系统课程<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5"/></svg></button>
+              </div>
+            </div>
+            <p id="intent-help" class="visually-hidden">先确认方向与完整目录。</p>
+            <p id="intent-error" class="intent-error" role="alert" hidden></p>
+            <p id="intent-status" class="visually-hidden" role="status"></p>
+          </form>
+        </div>
+
+        <section class="popular-subjects" aria-labelledby="popular-title">
+          <div class="popular-head">
+            <h2 id="popular-title">热门科目</h2>
+            <a class="programming-entry system-course-reference" href="/programming.html">浏览全部参考课程<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+          </div>
+          <div class="subject-links">
+            <a href="/learn.html">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <g id="subject-block"><path d="m32 6 11 6.3v12.8l-11 6.3-11-6.3V12.3Z M21 12.3 32 18.7 43 12.3 M32 18.7v12.7"/><path class="plate-tint" d="m32 18.7 11-6.4v12.8l-11 6.3Z"/></g>
+                <use href="#subject-block" x="-13" y="21.5"/>
+                <use href="#subject-block" x="13" y="21.5"/>
+                <path class="plate-detail" d="m17 17-10 6v7m40-13 10 6v7M20 50l12 7 12-7"/>
+              </svg>
+              <strong>Java</strong>
+              <span>27 章 · 82 课</span>
+            </a>
+            <a href="/learn.html#course=python">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <g transform="rotate(-38 32 32)">
+                <ellipse id="subject-coil" cx="17" cy="32" rx="11" ry="19" transform="rotate(-21 17 32)"/>
+                <use href="#subject-coil" x="4"/>
+                <use href="#subject-coil" x="8"/>
+                <use href="#subject-coil" x="12"/>
+                <use href="#subject-coil" x="16"/>
+                <use href="#subject-coil" x="20"/>
+                <use href="#subject-coil" x="24"/>
+                <use href="#subject-coil" x="28"/>
+                <use href="#subject-coil" x="32"/>
+                </g>
+              </svg>
+              <strong>Python</strong>
+              <span>12 章 · 64 课</span>
+            </a>
+            <a href="/learn.html#course=c">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M32 5 56 19v26L32 59 8 45V19Z M32 5 44 25 56 45 32 44 8 45 20 25Z M8 19l12 6h24l12-6M20 25l12 19 12-19M32 44v15"/>
+                <path class="plate-tint" d="M32 44 44 25 56 45ZM8 19l12 6L32 5Z"/>
+                <path class="plate-detail" d="m8 19 24 1 24-1M32 5v15L20 39 8 45M32 20l12 19 12 6M20 39h24L32 59Z"/>
+              </svg>
+              <strong>C 语言</strong>
+              <span>12 章 · 50 课</span>
+            </a>
+            <a href="/learn.html#course=ai-foundations">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <g stroke-width="1.1">
+                <path id="subject-synapse" d="M9 19 32 7M9 19l23 5M9 19l23 22M9 19l23 38M9 45 32 7M9 45l23-21M9 45l23-4M9 45l23 12"/>
+                <use href="#subject-synapse" transform="translate(64 0) scale(-1 1)"/>
+                </g>
+                <g class="plate-node"><circle cx="9" cy="19" r="3.5"/><circle cx="9" cy="45" r="3.5"/><circle cx="55" cy="19" r="3.5"/><circle cx="55" cy="45" r="3.5"/>
+                <circle cx="32" cy="7" r="3.5"/><circle cx="32" cy="24" r="3.5"/><circle cx="32" cy="41" r="3.5"/><circle cx="32" cy="57" r="3.5"/></g>
+              </svg>
+              <strong>AI 与大模型</strong>
+              <span>4 章 · 10 课</span>
+            </a>
+            <a href="/ncre.html">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <path d="m32 6 26 14-26 14L6 20Z M14 25l-8 4 26 14 26-14-8-4M14 34l-8 4 26 14 26-14-8-4"/>
+                <path class="plate-tint" d="M6 29 32 43l26-14-8-4-18 9-18-9Z"/>
+                <path class="plate-detail" d="m13 46 19 10 19-10"/>
+                <path d="m21 19 8 4 13-7" stroke-width="2.2"/>
+              </svg>
+              <strong>计算机二级</strong>
+              <span>11 个报考科目</span>
+            </a>
+            <a href="/learn.html#course=educational-psychology">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <ellipse id="subject-petal" cx="32" cy="32" rx="11.8" ry="26.5"/>
+                <use href="#subject-petal" transform="rotate(20 32 32)"/>
+                <use href="#subject-petal" transform="rotate(40 32 32)"/>
+                <use href="#subject-petal" transform="rotate(60 32 32)"/>
+                <use href="#subject-petal" transform="rotate(80 32 32)"/>
+                <use href="#subject-petal" transform="rotate(100 32 32)"/>
+                <use href="#subject-petal" transform="rotate(120 32 32)"/>
+                <use href="#subject-petal" transform="rotate(140 32 32)"/>
+                <use href="#subject-petal" transform="rotate(160 32 32)"/>
+              </svg>
+              <strong>教育心理学</strong>
+              <span>3 章 · 13 课</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <div class="home-continuation">
+    <section class="band route" id="route" aria-labelledby="route-title">
+      <div class="shell route-grid">
+        <div class="route-intro reveal">
+          <h2 id="route-title">一门课，<br>从你的目标长出来。</h2>
+          <p>不是从现成的目录里挑一门。先收束你的方向，列出完整的章节与知识点；你确认之后，才逐章写下去。</p>
+        </div>
+
+        <ol class="stops">
+          <li class="reveal"><h3>收束方向</h3><p>说出想学的和已经会的。不需要先懂术语，也不会先让你填一张问卷。</p></li>
+          <li class="reveal"><h3>确认目录</h3><p>阶段、章节、知识点与先修关系一次看全，知道要学什么，也知道前后怎样衔接。</p></li>
+          <li class="reveal"><h3>逐章生成</h3><p>先生成一章：讲解、术语、完整例子、常见误区与练习。读完满意，再继续下一章。</p></li>
+          <li class="reveal"><h3>四步学一课</h3><p>Java 课程按学一点、看例子、自己改、独立应用四步推进。独立完成和提示后完成分别记录。</p></li>
+          <li class="reveal"><h3>变成作品</h3><p>把学到的用进一个小项目，整理思路、代码与结果，再决定是否放到作品广场。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band courses" aria-labelledby="courses-title">
+      <div class="shell">
+        <div class="courses-head reveal">
+          <h2 id="courses-title">从语言到应用，把知识点学扎实。</h2>
+          <p>也可以从平台课程开始。按知识的难度逐步深入，从看懂示例，到修改、排错，再独立完成。需要细讲的地方单独成课，不用赶着学完。</p>
+        </div>
+
+        <a class="programming-entry system-course-reference" href="/ncre.html"><div><strong>计算机二级</strong><p>公共基础与 11 个报考科目，按大纲复习和练习。</p></div><small>进入备考<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></small></a>
+
+        <table class="ledger">
+          <caption class="visually-hidden">部分基础课程的章数与课数，全部课程见编程学院</caption>
+          <thead><tr><th scope="col">课程</th><th scope="col" class="n">章</th><th scope="col" class="n">课</th><th scope="col" class="ticks-head"><span>每格一节</span></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="/learn.html">Java</a></th><td class="n">27</td><td class="n">82</td><td class="ticks"><i style="--n:82"></i></td></tr>
+            <tr><th scope="row"><a href="/learn.html#course=python">Python</a></th><td class="n">12</td><td class="n">64</td><td class="ticks"><i style="--n:64"></i></td></tr>
+            <tr><th scope="row"><a href="/learn.html#course=c">C 语言</a></th><td class="n">12</td><td class="n">50</td><td class="ticks"><i style="--n:50"></i></td></tr>
+            <tr><th scope="row"><a href="/learn.html#course=javascript">JavaScript</a></th><td class="n">12</td><td class="n">53</td><td class="ticks"><i style="--n:53"></i></td></tr>
+            <tr><th scope="row"><a href="/learn.html#course=sql">SQL</a></th><td class="n">15</td><td class="n">61</td><td class="ticks"><i style="--n:61"></i></td></tr>
+            <tr><th scope="row"><a href="/learn.html#course=typescript">TypeScript</a></th><td class="n">15</td><td class="n">62</td><td class="ticks"><i style="--n:62"></i></td></tr>
+            <tr><th scope="row"><a href="/learn.html#course=go">Go</a></th><td class="n">15</td><td class="n">73</td><td class="ticks"><i style="--n:73"></i></td></tr>
+            <tr><th scope="row"><a href="/learn.html#course=cpp">C++</a></th><td class="n">12</td><td class="n">54</td><td class="ticks"><i style="--n:54"></i></td></tr>
+            <tr><th scope="row"><a href="/learn.html#course=csharp">C#</a></th><td class="n">12</td><td class="n">49</td><td class="ticks"><i style="--n:49"></i></td></tr>
+            <tr><th scope="row"><a href="/learn.html#course=rust">Rust</a></th><td class="n">12</td><td class="n">48</td><td class="ticks"><i style="--n:48"></i></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="band close-band" aria-labelledby="close-title">
+      <div class="shell close-grid">
+        <div class="reveal">
+          <h2 id="close-title">卡住的时候，<br>星伴在旁边。</h2>
+          <p>每节课右侧的 AI 学伴。它不把答案直接给你：先找出你卡在哪里，再用一道小题，带你自己走完最后一步。</p>
+        </div>
+        <div class="close-links reveal">
+          <a href="/projects.html"><span>作品广场</span><small>写完的作品，放上去给人看。</small></a>
+          <a href="/workspace.html"><span>学习工作台</span><small>课表、番茄钟、笔记与每日安排。</small></a>
+          <a href="#intent-form" class="close-cta"><span>生成我的课程</span><small>从一句目标开始。</small></a>
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="footer-inner shell"><p class="footer-eyebrow">LOOK UP · LEARN ON / 向上探索</p><h2 class="footer-title">仰望星空，<br>从一个问题开始。</h2><p class="service-note">把遥远的好奇，写成今天的一行代码。</p><div class="footer-bottom"><span>仰望星空</span><nav aria-label="页脚导航"><a href="#route">课程怎样生成</a><a href="/dashboard.html">我的学习</a><a href="/admin.html">管理员</a></nav></div></div></footer>
+</body>
+</html>

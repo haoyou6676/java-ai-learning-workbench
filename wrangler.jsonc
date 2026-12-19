@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "yangwang-xingkong-system",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-10-24",
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "yangwang-xingkong-local",
+    "database_id": "00000000-0000-4000-8000-000000000000",
+    "migrations_dir": "drizzle"
+  }]
+}

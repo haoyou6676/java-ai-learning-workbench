@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f6f2"><title>学习工作台 · 仰望星空</title>
+  <script src="/theme.js"></script><link rel="stylesheet" href="/workspace.css"><script type="module" src="/workspace-app.js"></script><script type="module" src="/sky.js"></script>
+<link rel="stylesheet" href="/typography.css">
+<link rel="stylesheet" href="/workspace-refresh.css">
+  <link rel="stylesheet" href="/site-system.css">
+</head>
+<body class="site-interior">
+  <a class="skip" href="#main">跳到学习内容</a>
+  <header class="topbar"><a class="brand" href="/" aria-label="仰望星空首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 2 3.7 10.3L30 16l-10.3 3.7L16 30l-3.7-10.3L2 16l10.3-3.7Z"/></svg>仰望星空<span>学习工作台</span></a><div class="header-actions"><a class="text-button" href="/dashboard.html">我的学习</a><button id="open-question" class="text-button" type="button" hidden>搜题与学习</button><button id="record-toggle" class="text-button" type="button">学习记录</button><button class="theme-toggle" type="button" aria-label="切换为星空夜览" title="日间 / 星空外观">切换外观</button></div></header>
+  <div class="shell">
+    <aside class="journey" aria-label="学习路线"><details id="workspace-navigation" open><summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg><span id="workspace-menu-label">工作台导航</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></summary><nav id="workspace-nav" aria-label="工作台功能"></nav></details><p class="journey-label">这一程，怎样走</p><ol id="journey-steps"><li data-stage="welcome"><span>1</span><div>发现兴趣<small>从你的一个问题开始</small></div></li><li data-stage="explore"><span>2</span><div>找到方向<small>问得少，问得更准确</small></div></li><li data-stage="plan"><span>3</span><div>看清路线<small>知道学什么，能做什么</small></div></li><li data-stage="learn"><span>4</span><div>理解与练习<small>讲清楚，再亲自判断</small></div></li><li data-stage="create"><span>5</span><div>用自己的方式应用<small>改一改，看见结果</small></div></li></ol><p class="isolation-note">安排今天，专注学习。<br>课程与任务各有进度，<br>让每一步都落到实处。</p></aside>
+    <main id="main" tabindex="-1"></main>
+    <aside class="companion" aria-label="本轮引导"><div class="companion-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4Z"/></svg><h2>星伴，在旁边</h2></div><p id="companion-message"></p><dl id="learning-context"></dl><details class="scope-note"><summary>这次可以体验什么？</summary><p>已有课程、兴趣引导、拍照与文字搜题、同类练习及深入课程。AI生成内容不代表已核验教材或已证明的学习效果。</p><p>可以沿兴趣深入生成起步课程，也可输入或拍照识别题目。上传图片会发送至识别模型；先核对题干，再解析和练习。原图不保存到学习记录。视频与建模生成未接入。</p></details></aside>
+  </div>
+  <footer class="footer"><span>仰望星空，脚踏实地。</span><button class="sky-toggle text-button" type="button" aria-label="暂停星空动效">星空动效</button><span id="save-notice" role="status">正在打开你的学习工作台</span></footer>
+  <dialog id="records" aria-labelledby="records-title"><div class="dialog-heading"><h2 id="records-title">我的学习足迹</h2><button id="close-records" class="text-button" type="button">关闭</button></div><p class="muted">只展示实际选择、作答和操作，不合成能力分数。</p><div id="record-content"></div><div class="dialog-actions"><button id="export-records" class="secondary" type="button">导出学习记录</button><button id="reset-records" class="text-button" type="button">重新开始体验</button></div></dialog>
+</body>
+</html>

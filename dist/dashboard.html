@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <link rel="stylesheet" href="/motion.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2"><title>我的学习 · 仰望星空</title>
+  <script src="/theme.js"></script>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./entrance.css"><link rel="stylesheet" href="./dashboard.css">
+  <script type="module" src="./dashboard.js"></script>
+  <link rel="stylesheet" href="./learning-profile.css"><link rel="stylesheet" href="./career.css">
+<link rel="stylesheet" href="/typography.css">
+<link rel="stylesheet" href="./dashboard-refresh.css">
+  <link rel="stylesheet" href="/site-system.css">
+</head>
+<body class="dashboard-page site-interior"><a class="skip-link" href="#dashboard">跳到我的学习</a>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="dash-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="dash-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14"/></symbol>
+    <symbol id="dash-star" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/></symbol>
+  </defs></svg>
+  <header class="site-header"><nav class="site-nav" aria-label="主导航"><a class="site-brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 2 3.7 10.3L30 16l-10.3 3.7L16 30l-3.7-10.3L2 16l10.3-3.7Z"/></svg><span>仰望星空</span></a><div class="dashboard-navigation"><div class="nav-links dashboard-main-menu"><a href="/workspace.html">学习工作台</a><a href="/programming.html">编程课程</a><a href="/explore.html?new=programming">编程路线</a></div><div class="account-navigation"><a id="admin-link" href="/admin.html" hidden>管理后台</a><button id="logout" type="button" disabled>退出登录</button><button class="theme-toggle" type="button" aria-label="切换日间与星空夜览">切换外观</button></div></div></nav></header>
+  <main class="dashboard-main" id="dashboard" aria-busy="true">
+    <section class="dashboard-welcome" aria-labelledby="welcome-title"><div><h1 id="welcome-title">我的学习</h1><p class="welcome-account"><span id="user-name">正在读取账号…</span></p></div><a class="new-learning" href="/">新建学习<svg aria-hidden="true"><use href="#dash-arrow"/></svg></a></section>
+    <p id="page-error" class="notice error" role="alert" hidden></p>
+    <nav class="workspace-tabs" role="tablist" aria-label="我的学习分类">
+      <button id="courses-tab" type="button" role="tab" aria-selected="true" aria-controls="learning-records" disabled>我的课程</button>
+      <button id="learning-tab" type="button" role="tab" aria-selected="false" aria-controls="learning-profile" tabindex="-1" disabled>学习进展</button>
+      <button id="career-tab" type="button" role="tab" aria-selected="false" aria-controls="career-panel" tabindex="-1" disabled>职业探索</button>
+      <button id="feedback-tab" type="button" role="tab" aria-selected="false" aria-controls="feedback-panel" tabindex="-1" disabled>问题反馈</button>
+    </nav>
+    <section id="learning-records" class="workspace-panel" role="tabpanel" aria-labelledby="courses-tab">
+      <section aria-labelledby="requests-heading" class="records-section"><div class="record-heading"><h2 id="requests-heading">我的课程</h2><button class="text-button" id="refresh-requests" type="button" disabled>刷新</button></div><p id="requests-state" class="list-state" role="status">正在读取学习需求…</p><div id="courses-empty-actions" class="courses-empty-actions" hidden><a href="/">生成我的系统课程</a><a href="/programming.html">先从编程学院开始</a></div><ol id="requests-list" class="record-list"></ol><button id="requests-more" class="more-button" type="button" hidden>加载更多需求</button></section>
+      <nav class="study-links" aria-label="其他学习入口"><a href="/interactive-lab.html?experiment=game"><svg aria-hidden="true"><use href="#dash-star"/></svg><span><strong>知识点互动</strong><small>课堂辅助 · 互动示例预览</small></span><svg class="link-arrow" aria-hidden="true"><use href="#dash-arrow"/></svg></a><a href="/prepare.html?track=408"><svg aria-hidden="true"><use href="#dash-star"/></svg><span><strong>备考与教材精讲</strong><small>408 · 初高中 · 大学期末</small></span><svg class="link-arrow" aria-hidden="true"><use href="#dash-arrow"/></svg></a><a href="/programming.html"><svg aria-hidden="true"><use href="#dash-book"/></svg><span><strong>编程学院</strong><small>按方向选课 · 逐课动手练习</small></span><svg class="link-arrow" aria-hidden="true"><use href="#dash-arrow"/></svg></a></nav>
+      <details class="goal-disclosure"><summary>先记下一个学习想法</summary><section class="goal-section" aria-labelledby="goal-heading">
+          <div class="section-heading"><h2 id="goal-heading">新的学习目标</h2><p>写下下一件想学会的事。</p></div>
+          <form id="goal-form">
+            <div class="field"><label for="learning-goal">学习目标</label><textarea id="learning-goal" name="goal" rows="3" maxlength="2000" required placeholder="例如：我想从零学 Python，做出一个自动整理文件的小工具。"></textarea><p class="field-help">最多 2,000 字，具体的问题也可以成为起点。</p></div>
+            <p id="goal-error" class="notice error" role="alert" hidden></p>
+            <button id="goal-submit" class="primary-button" type="submit" disabled><span>保存学习目标</span><svg aria-hidden="true"><use href="#dash-arrow"/></svg></button>
+            <div id="goal-success" class="notice success" role="status" hidden><p id="goal-success-message"></p><details class="record-reference"><summary>查看本次保存记录</summary><p>处理记录：<code id="run-reference"></code></p><p>这是一条需求处理记录，尚未生成教学内容。提交反馈时可关联本次记录。</p></details></div>
+          </form>
+        </section></details>
+      <p class="local-progress-note">课程工作台的学习进度仍保存在当前浏览器。AI 学习记录与问题反馈保存在账号中。</p>
+    </section>
+    <section id="learning-profile" class="workspace-panel" role="tabpanel" aria-labelledby="learning-tab" hidden></section>
+    <section id="career-panel" class="workspace-panel" role="tabpanel" aria-labelledby="career-tab" hidden></section>
+    <section id="feedback-panel" class="workspace-panel" role="tabpanel" aria-labelledby="feedback-tab" hidden>
+      <details class="feedback-section" aria-labelledby="feedback-heading"><summary><span id="feedback-heading">提交学习反馈</span><span class="detail-toggle" aria-hidden="true">+</span></summary><div class="feedback-body">
+          <p class="section-description">记录知识错误、讲解疑问或使用问题。</p>
+          <form id="feedback-form">
+            <div class="field"><label for="feedback-request">关联学习需求 <span>选填</span></label><select id="feedback-request" name="requestId"><option value="">不关联具体需求</option></select><label class="check-label" id="link-run-label" hidden><input type="checkbox" id="link-run" checked>同时关联刚保存的处理记录</label></div>
+            <div class="field"><label for="feedback-category">问题类型</label><select id="feedback-category" name="category" required><option value="content">知识内容</option><option value="teaching">教学过程</option><option value="sources">资料来源</option><option value="system">网站使用</option><option value="other">其他问题</option></select></div>
+            <div class="field"><label for="feedback-description">遇到了什么问题？</label><textarea id="feedback-description" name="description" rows="3" maxlength="6000" required placeholder="请描述发生了什么，以及你认为需要修正的地方。"></textarea></div>
+            <div class="field"><label for="feedback-expected">你期望怎样改进？ <span>选填</span></label><textarea id="feedback-expected" name="expectedResult" rows="2" maxlength="4000" placeholder="你希望看到的正确内容或更合适的讲解方式。"></textarea></div>
+            <p id="feedback-error" class="notice error" role="alert" hidden></p>
+            <button id="feedback-submit" class="secondary-button" type="submit" disabled>提交问题反馈</button>
+            <p id="feedback-success" class="notice success" role="status" hidden></p>
+          </form>
+        </div></details>
+      <section aria-labelledby="issues-heading" class="records-section"><div class="record-heading"><h2 id="issues-heading">我的问题反馈</h2><button class="text-button" id="refresh-issues" type="button" disabled>刷新</button></div><p class="section-description">查看问题的处理进展、修正说明与版本。</p><p id="issues-state" class="list-state" role="status">正在读取问题反馈…</p><ol id="issues-list" class="record-list"></ol><button id="issues-more" class="more-button" type="button" hidden>加载更多反馈</button></section>
+    </section>
+  </main>
+  <footer class="dashboard-footer"><span>仰望星空，脚踏实地。</span><a href="/learn.html">回到课程工作台<svg aria-hidden="true"><use href="#dash-arrow"/></svg></a></footer>
+</body>
+</html>

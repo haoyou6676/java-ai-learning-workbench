@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <link rel="stylesheet" href="/motion.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f6f2"><meta name="description" content="仰望星空编程学院：平台原创编程课程与项目。理论讲义、看例子、自己改、独立应用。">
+  <title>编程学院 · 仰望星空</title><link rel="icon" href="/favicon.svg">
+  <script src="/theme.js"></script><link rel="stylesheet" href="/brand.css"><link rel="stylesheet" href="/programming.css">
+  <link rel="modulepreload" href="/academy-index.js"><link rel="stylesheet" href="/typography.css">
+  <script type="module" src="/programming.js"></script>
+  <link rel="stylesheet" href="/site-system.css">
+</head>
+<body class="academy-page programming-page site-interior">
+  <a class="academy-skip" href="#courses">跳到课程</a>
+  <header class="academy-header">
+    <a class="academy-brand" href="/" aria-label="仰望星空首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 2 3.7 10.3L30 16l-10.3 3.7L16 30l-3.7-10.3L2 16l10.3-3.7Z"/></svg>仰望星空</a>
+    <nav aria-label="学院导航"><a href="/">首页</a><a href="/workspace.html">学习工作台</a><a href="/dashboard.html">我的学习</a><a href="/ncre.html">计算机二级</a></nav>
+    <button class="theme-toggle" type="button" aria-label="切换日间与星空夜览">切换外观</button>
+  </header>
+  <main class="academy-shell">
+    <section class="academy-intro sky-plate" aria-labelledby="academy-title">
+      <div>
+        <h1 id="academy-title">编程学院</h1>
+        <p>选择一门课，从读懂第一个例子，到独立完成作品。</p>
+      </div>
+      <ol aria-label="四步学习" class="academy-learning-method">
+        <li>理论讲义</li><li>看例子</li><li>自己改</li><li>独立应用</li>
+      </ol>
+    </section>
+    <nav class="academy-shortcuts" aria-label="专题入口">
+      <span>专题</span>
+      <div>
+        <a href="/learn.html#course=ai-foundations">学 AI 与大模型</a>
+        <a href="/learn.html#course=ai-software">练 AI 软件</a>
+        <a href="/programming.html?category=%E7%83%AD%E9%97%A8%E8%BD%AF%E4%BB%B6#courses">热门软件实操</a>
+        <a href="?category=等级与职业考试#courses">等级与职业考试</a>
+        <a href="?category=心理与教育#courses">心理与教育</a>
+      </div>
+    </nav>
+    <div class="academy-layout" id="courses">
+      <aside class="category-rail" aria-labelledby="categories-title">
+        <h2 id="categories-title">学科索引</h2>
+        <div id="course-categories"></div>
+      </aside>
+      <section aria-labelledby="course-list-title" class="catalog-body">
+        <div class="academy-list-heading">
+          <div class="academy-counts"><h2 id="course-list-title" tabindex="-1">全部方向</h2><p id="course-count" role="status" aria-live="polite">正在读取目录…</p></div>
+          <div class="academy-filters">
+            <label class="catalog-select"><span>学习方向</span><select id="course-category"><option value="">全部方向</option><option>编程语言</option><option>前端开发</option><option>后端开发</option><option>数据库</option><option>数据与AI</option><option>AI 工具</option><option>热门软件</option><option>移动开发</option><option>工程工具</option><option>等级与职业考试</option><option>心理与教育</option></select></label>
+            <div class="academy-search">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="m12.4 12.4 5.4 5.4"/></svg>
+              <input id="course-query" type="search" enterkeyhint="search" aria-controls="programming-courses term-results" aria-label="查找课程、工具或知识点" placeholder="查课程、工具或知识点" maxlength="80">
+              <button type="button" id="clear-query" aria-label="清除关键词，保留当前方向" hidden>×</button>
+            </div>
+          </div>
+        </div>
+        <div id="term-results" hidden></div>
+        <div id="programming-courses" class="academy-subject-grid"></div>
+        <nav id="catalog-pages" aria-label="课程分页" hidden></nav>
+        <p id="course-empty" hidden>没有找到匹配课程。可以试试“Python”“数组”或“数据库”。<button id="clear-course-search" type="button">显示全部课程</button></p>
+      </section>
+    </div>
+    <details class="academy-help"><summary>第一次学编程，怎么选？</summary><p>想做自动化和小工具，从 Python 开始；想理解底层运行与内存，选择 C；想学面向对象和软件开发，选择 Java；想做网页交互，选择 JavaScript；已有 JavaScript 基础后，再学 TypeScript；想学后端服务基础，选择 Go；想查询和整理数据，选择 SQL。C++ 可练算法与资源管理，C# 为应用和游戏编程打基础，Rust 从所有权与借用理解安全的数据处理。先沿一门课程逐步学习，不必同时学多门。</p></details>
+    <div class="academy-next"><p>已经有一点基础，想做自己的作品？</p><a href="/learn.html#course=game">AI 协作编程与游戏制作 <span aria-hidden="true">→</span></a></div>
+    <p class="academy-disclosure">平台原创课程按知识点安排，科目分类参考公开教程，讲解、情境与练习重新编写。课程入口标明在线运行、隔离预览或本地实验；本地实验仅记录本人自查，不冒充服务器、模型或手机环境的自动验证。草稿与进度保存在当前浏览器。</p>
+  </main>
+  <footer class="academy-footer"><span>仰望星空，脚踏实地。</span><a href="/">返回首页</a></footer>
+  <noscript>请启用 JavaScript 以浏览课程。<a href="/learn.html">进入已有 Java 课程</a>。</noscript>
+</body>
+</html>

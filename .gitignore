@@ -1,0 +1,15 @@
+.ai-data/
+.playwright-cli/
+output/
+node_modules/
+.wrangler/
+.edgeone/
+**/.edgeone/
+deploy/*/public/
+deploy/**/*.zip
+.dev.vars
+.dev.vars.*
+dist/model-viewer.bundle.js
+dist/server/
+dist/.openai/
+.impeccable/review/

@@ -1,0 +1,16 @@
+; Open this file with the standard Godot 4.7 editor (GDScript, no .NET needed).
+config_version=5
+
+[application]
+config/name="仰望星空 · 最小游戏"
+run/main_scene="res://Main.tscn"
+
+[display]
+window/size/viewport_width=640
+window/size/viewport_height=420
+window/stretch/mode="canvas_items"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.96, 0.97, 0.94, 1)

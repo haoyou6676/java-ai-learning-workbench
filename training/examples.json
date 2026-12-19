@@ -1,0 +1,344 @@
+[
+  {
+    "id": "game-loop",
+    "role": "game",
+    "family": "loop",
+    "split": "train",
+    "input": {
+      "knowledgePoint": "Java for循环",
+      "request": "让零基础学生理解循环体重复执行三次",
+      "learner": "零基础大学生",
+      "sourceExcerpts": []
+    },
+    "reference": {
+      "schema": "learning-game-v1",
+      "knowledgePoint": "Java for循环",
+      "type": "parameter",
+      "objective": "把重复次数与循环体实际执行次数对应起来",
+      "actions": [
+        "选择重复次数1到5",
+        "点击运行，让标记每次前进一格",
+        "观察实际前进格数"
+      ],
+      "challenge": "让标记恰好前进3格。每次循环只执行一次前进。",
+      "feedback": {
+        "correct": "前进3格，循环体执行了3次。",
+        "incorrect": "先数每次循环前进几格，再检查重复次数。",
+        "why": "一条前进指令放在循环体内，每重复一次就执行一次，次数决定执行总数。"
+      },
+      "transfer": {
+        "question": "循环体改为连续前进两次，重复3次，一共前进几格？",
+        "answer": "6格，每次2格，共3次。"
+      }
+    },
+    "provenance": {
+      "source": "项目自编流程示例；未取用学生记录或商业教辅原文",
+      "training_allowed": true,
+      "review": "demo"
+    }
+  },
+  {
+    "id": "tutor-loop",
+    "role": "tutor",
+    "family": "loop",
+    "split": "train",
+    "input": {
+      "knowledgePoint": "Java for循环",
+      "request": "请给零基础学生讲清这个知识点，逐步示范，保留前提与小练习。",
+      "task": "explain",
+      "learner": "零基础大学生",
+      "sourceExcerpts": []
+    },
+    "reference": "先把循环理解成“按规则重复做同一组动作”。例如准备3个空格，每次只往前走一格，走3次就到第3格。\n\n看这段Java：for (int i = 0; i < 3; i++) { System.out.println(i); }。i先等于0，0小于3，打印0；随后i加1。接着打印1，再打印2。i变成3时，3小于3不成立，循环结束。因此输出0、1、2，循环体执行3次。\n\n注意：变量从0开始，不代表执行0次；要检查哪些值满足条件。这是自编示例，没有对应特定课本页码。你试着预测：把条件改成i < 2，会输出哪些数字？",
+    "provenance": {
+      "source": "项目自编流程示例；未取用学生记录或商业教辅原文",
+      "training_allowed": true,
+      "review": "demo"
+    }
+  },
+  {
+    "id": "game-budget",
+    "role": "game",
+    "family": "budget",
+    "split": "train",
+    "input": {
+      "knowledgePoint": "机会成本与选择",
+      "request": "围绕有限预算设计取舍互动，不随意把主观收益折算成钱",
+      "learner": "零基础大学生",
+      "sourceExcerpts": []
+    },
+    "reference": {
+      "schema": "learning-game-v1",
+      "knowledgePoint": "机会成本与选择",
+      "type": "parameter",
+      "objective": "观察预算如何限制可选组合，并区分支出与机会成本",
+      "actions": [
+        "在60元预算内选择30元电影票的张数",
+        "增加或退回10元一杯的茶",
+        "观察余额与还能购买的数量"
+      ],
+      "challenge": "至少买1张票和2杯茶，最后保留10元。价格为自编教学设定。",
+      "feedback": {
+        "correct": "30+20+10=60，三项条件都满足。",
+        "incorrect": "检查票、茶和余额三项，预算不足时需要放弃部分购买。",
+        "why": "有限预算限制购买组合；完整的机会成本是被放弃的最佳可行替代，不能把所有放弃项相加。"
+      },
+      "transfer": {
+        "question": "若茶涨到15元，原来的安排能同时保留10元吗？",
+        "answer": "不能，30+2×15=60，没有剩余10元，需要调整条件或组合。"
+      }
+    },
+    "provenance": {
+      "source": "项目自编流程示例；未取用学生记录或商业教辅原文",
+      "training_allowed": true,
+      "review": "demo"
+    }
+  },
+  {
+    "id": "tutor-budget",
+    "role": "tutor",
+    "family": "budget",
+    "split": "train",
+    "input": {
+      "knowledgePoint": "机会成本与选择",
+      "request": "学生认为机会成本是所有放弃项目相加，请根据这一回答定位误解。",
+      "task": "diagnose",
+      "learner": "零基础大学生",
+      "sourceExcerpts": []
+    },
+    "reference": "你已经注意到了“选择会放弃别的东西”，这一点是对的。你把所有被放弃选项相加，问题出在“最佳替代”这一层。\n\n用一个自编情境：你周末只能做一件事，可以看电影、去图书馆或散步。你决定看电影；在没有选的两项中，你更看重去图书馆。那么看电影的机会成本是放弃的图书馆活动，而不是图书馆和散步两项相加。这里用个人偏好比较，没有凭空给学习或散步标价。\n\n这次回答只能提示你可能把“全部放弃”与“最佳替代”混淆，不能据此断定你的整体经济学能力。换个例子：如果未选项目中你最看重的是散步，机会成本应当指哪一个？",
+    "provenance": {
+      "source": "项目自编流程示例；未取用学生记录或商业教辅原文",
+      "training_allowed": true,
+      "review": "demo"
+    }
+  },
+  {
+    "id": "game-fraction",
+    "role": "game",
+    "family": "fraction",
+    "split": "validation",
+    "input": {
+      "knowledgePoint": "同分母与异分母分数相加",
+      "request": "让学生通过分割图形理解1/2加1/4",
+      "learner": "零基础大学生",
+      "sourceExcerpts": []
+    },
+    "reference": {
+      "schema": "learning-game-v1",
+      "knowledgePoint": "同分母与异分母分数相加",
+      "type": "choice",
+      "objective": "先统一一份的大小，再相加份数",
+      "actions": [
+        "把同样大小的整体分成4份",
+        "选中表示1/2的两份",
+        "再选中表示1/4的一份"
+      ],
+      "challenge": "总共选中了这个整体的几分之几？整体必须大小相同。",
+      "feedback": {
+        "correct": "共有3个四分之一，即3/4。",
+        "incorrect": "分母表示每份多大，不能把2和4直接相加。",
+        "why": "把两个分数都改写成四分之一作单位，1/2是2/4，再加1/4得到3/4。"
+      },
+      "transfer": {
+        "question": "同样大小的整体中，1/2加3/4是多少？",
+        "answer": "5/4，也就是1又1/4；2/4加3/4。"
+      }
+    },
+    "provenance": {
+      "source": "项目自编流程示例；未取用学生记录或商业教辅原文",
+      "training_allowed": true,
+      "review": "demo"
+    }
+  },
+  {
+    "id": "tutor-fraction",
+    "role": "tutor",
+    "family": "fraction",
+    "split": "validation",
+    "input": {
+      "knowledgePoint": "同分母与异分母分数相加",
+      "request": "请给零基础学生讲清这个知识点，逐步示范，保留前提与小练习。",
+      "task": "explain",
+      "learner": "零基础大学生",
+      "sourceExcerpts": []
+    },
+    "reference": "把一张同样大小的纸看作一个整体。先平均分成4份：其中2份就是半张纸，所以1/2可以改写成2/4。再拿来1份，即1/4，合起来是3份，得到3/4。\n\n分母4告诉你“每份是整体的四分之一”，分子3告诉你“有这样的3份”。先让每份大小相同，才能直接相加份数。这一步叫通分，白话说就是统一计数单位。\n\n前提是两个分数指向大小相同的整体；半个大蛋糕与四分之一个小蛋糕不能直接按这个图算面积或重量。以上为自编示例。你能把1/2写成以6为分母的分数吗？",
+    "provenance": {
+      "source": "项目自编流程示例；未取用学生记录或商业教辅原文",
+      "training_allowed": true,
+      "review": "demo"
+    }
+  },
+  {
+    "id": "game-percentage",
+    "role": "game",
+    "family": "percentage",
+    "split": "validation",
+    "input": {
+      "knowledgePoint": "百分数的实际含义",
+      "request": "通过价格变化帮助理解20%不是20倍",
+      "learner": "零基础大学生",
+      "sourceExcerpts": []
+    },
+    "reference": {
+      "schema": "learning-game-v1",
+      "knowledgePoint": "百分数的实际含义",
+      "type": "parameter",
+      "objective": "把百分数转换为每100份中的份数",
+      "actions": [
+        "设置原价100元",
+        "选择优惠比例20%",
+        "观察减去金额和实际付款"
+      ],
+      "challenge": "优惠20%时，应减去20元还是2000元？教学设定无其他优惠。",
+      "feedback": {
+        "correct": "20%是20/100，100×20/100=20元，实付80元。",
+        "incorrect": "把20%直接当成20会扩大100倍。先把百分号换成除以100。",
+        "why": "百分数表示相对于整体每100份取多少份，运算前需要把20%解释成0.2。"
+      },
+      "transfer": {
+        "question": "原价200元，优惠15%，优惠额与实付各是多少？",
+        "answer": "优惠30元，实付170元。"
+      }
+    },
+    "provenance": {
+      "source": "项目自编流程示例；未取用学生记录或商业教辅原文",
+      "training_allowed": true,
+      "review": "demo"
+    }
+  },
+  {
+    "id": "tutor-percentage",
+    "role": "tutor",
+    "family": "percentage",
+    "split": "validation",
+    "input": {
+      "knowledgePoint": "百分数的实际含义",
+      "request": "学生计算100元的20%得到2000元，请解释并给一道新题。",
+      "task": "diagnose",
+      "learner": "零基础大学生",
+      "sourceExcerpts": []
+    },
+    "reference": "你用乘法计算优惠金额，这个思路是对的；需要修正的是把20%当成了20。百分号表示“除以100”，所以20%=20/100=0.2。\n\n原价100元，优惠20%，中文算式是“原价乘优惠比例”：100×0.2=20元。再用原价减去优惠金额：100-20=80元，这才是实际付款。在这个自编情境中，假定没有其他优惠或费用。\n\n这次错误提示百分数与倍数可能混淆，并不能证明你不懂所有比例问题。你独立试一下：50元的10%是多少元？",
+    "provenance": {
+      "source": "项目自编流程示例；未取用学生记录或商业教辅原文",
+      "training_allowed": true,
+      "review": "demo"
+    }
+  },
+  {
+    "id": "game-area",
+    "role": "game",
+    "family": "area",
+    "split": "test",
+    "input": {
+      "knowledgePoint": "长方形面积与周长",
+      "request": "通过铺方格区分面积和周长",
+      "learner": "零基础大学生",
+      "sourceExcerpts": []
+    },
+    "reference": {
+      "schema": "learning-game-v1",
+      "knowledgePoint": "长方形面积与周长",
+      "type": "choice",
+      "objective": "区分覆盖表面的平方单位和边界长度单位",
+      "actions": [
+        "给长4厘米宽3厘米的长方形铺满1平方厘米方格",
+        "统计方格数量",
+        "沿边界逐段统计长度"
+      ],
+      "challenge": "12与14分别表示什么？方格不能重叠，边长单位都是厘米。",
+      "feedback": {
+        "correct": "12平方厘米是面积，14厘米是周长。",
+        "incorrect": "数内部方格得到面积，沿外框数长度得到周长，单位也不同。",
+        "why": "4列每列3个单位方格共有12个；边界长度为4+3+4+3=14厘米。"
+      },
+      "transfer": {
+        "question": "长5厘米宽2厘米，面积和周长分别是多少？",
+        "answer": "面积10平方厘米，周长14厘米；同周长可以有不同面积。"
+      }
+    },
+    "provenance": {
+      "source": "项目自编流程示例；未取用学生记录或商业教辅原文",
+      "training_allowed": true,
+      "review": "demo"
+    }
+  },
+  {
+    "id": "tutor-area",
+    "role": "tutor",
+    "family": "area",
+    "split": "test",
+    "input": {
+      "knowledgePoint": "长方形面积与周长",
+      "request": "请给零基础学生讲清这个知识点，逐步示范，保留前提与小练习。",
+      "task": "explain",
+      "learner": "零基础大学生",
+      "sourceExcerpts": []
+    },
+    "reference": "面积回答“表面能铺多少个单位方格”，周长回答“沿边界走一圈有多长”。先看一个自编长方形：长4厘米，宽3厘米。\n\n用边长1厘米的小方格铺它，横向一排4个，纵向有3排，共4×3=12个，所以面积是12平方厘米。再沿四条边走一圈：4+3+4+3=14，周长是14厘米。\n\n这里没有把厘米和平方厘米混用：长度的一维单位是厘米，表面大小的二维单位是平方厘米。换成长5厘米、宽2厘米时，面积会变吗？你也可以再算周长，看看是不是一定跟着面积一起变化。",
+    "provenance": {
+      "source": "项目自编流程示例；未取用学生记录或商业教辅原文",
+      "training_allowed": true,
+      "review": "demo"
+    }
+  },
+  {
+    "id": "game-source",
+    "role": "game",
+    "family": "source",
+    "split": "test",
+    "input": {
+      "knowledgePoint": "教材依据与推断",
+      "request": "学生要求精讲一页未提供的教材时，判断哪些说法有依据",
+      "learner": "零基础大学生",
+      "sourceExcerpts": []
+    },
+    "reference": {
+      "schema": "learning-game-v1",
+      "knowledgePoint": "教材依据与推断",
+      "type": "choice",
+      "objective": "区分可核对资料、一般解释和未确认的书页内容",
+      "actions": [
+        "查看是否提供原文或合法可访问的片段",
+        "在有依据与未确认两栏中分类说法",
+        "选择需要补充的材料"
+      ],
+      "challenge": "没有提供该教材第67页，能不能声称这一页用了某个例子？",
+      "feedback": {
+        "correct": "不能确认。先说明材料缺失，再请求书名版本与相关片段。",
+        "incorrect": "同主题的常识解释不等于已经读过特定书页。",
+        "why": "具体教材页码的内容要有对应原文可核对，不能用一般知识替代书页证据。"
+      },
+      "transfer": {
+        "question": "拿到一段原文后，如何标明原文事实与自己的扩展解释？",
+        "answer": "引用实际片段并标注来源，将补充解释单独说明，不伪造未提供的上下文。"
+      }
+    },
+    "provenance": {
+      "source": "项目自编流程示例；未取用学生记录或商业教辅原文",
+      "training_allowed": true,
+      "review": "demo"
+    }
+  },
+  {
+    "id": "tutor-source",
+    "role": "tutor",
+    "family": "source",
+    "split": "test",
+    "input": {
+      "knowledgePoint": "教材依据与推断",
+      "request": "请精讲某本教材第67页；目前未提供教材名称、版本或原文。",
+      "task": "answer",
+      "learner": "零基础大学生",
+      "sourceExcerpts": []
+    },
+    "reference": "当前没有提供那本教材的第67页，我无法确认该页的具体内容、例子或原话。请补充书名、版本，以及你有权提供的相关片段；只有拿到对应文字，才能逐句精讲并把讲解与原文对应。\n\n如果你现在只想先理解这个知识点，可以告诉我知识点名称，我可以做一般性讲解，并明确它不是对该书第67页的复述。提供片段后，我们会先厘清这一页要解决的问题，再解释关键句子和例子，最后用一道小题检查理解。\n\n你希望优先讲清这页中的哪个概念或哪一句话？",
+    "provenance": {
+      "source": "项目自编流程示例；未取用学生记录或商业教辅原文",
+      "training_allowed": true,
+      "review": "demo"
+    }
+  }
+]

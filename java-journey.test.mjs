@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import { lessons } from './dist/curriculum.js';
+import { journey, checkpoint, projectBase, restoreProject, projectHistory } from './dist/java-journey.js';
+import { keepsake } from './dist/java-keepsake.js';
+import { assessTask } from './dist/engine.js';
+import { gradeJava } from './dist/java-runner.js';
+
+assert.deepEqual([...journey.keys()], lessons.map(l => l.id));
+const courses = lessons.map(() => ({phases:{}}));
+assert.equal(projectBase(lessons,courses,1).parent,'reference');
+const signature = '// 我写的第一个程序';
+for (const [i,lesson] of lessons.entries()) {
+  const task = journey.get(lesson.id);
+  assert.equal(task.track,'journey');
+  assert.equal(task.fragment,!lesson.workshop);
+  assert.ok(task.answer.length < (task.fragment ? 16000 : 30000));
+  const check = task.fragment ? assessTask(task.answer,task).verdict : gradeJava(task.answer,{ok:true,output:task.target},task);
+  assert.ok(check.passed,lesson.id);
+  const p = projectBase(lessons,courses,i);
+  if (i) {
+    const previous = courses[i-1].phases.project.snapshot;
+    assert.equal(p.parent,previous.revision);
+    assert.ok(p.code.includes(signature));
+    if (i!==5) assert.equal(p.code,previous.code);
+    else assert.match(p.code,/public class Main/);
+  } else assert.equal(p.code,'');
+  p.code = task.answer+'\n'+signature;
+  p.passed = p.edited = true;
+  checkpoint(p);
+  const revision = p.snapshot.revision;
+  checkpoint(p);
+  assert.equal(p.snapshot.revision,revision);
+  courses[i].phases.project = restoreProject(JSON.parse(JSON.stringify(p)));
+}
+assert.ok(projectHistory(lessons,courses).complete);
+const final = courses.at(-1).phases.project;
+final.code = '// 尚未运行';
+assert.ok(!restoreProject(final).passed);
+const archive = keepsake(lessons,courses);
+assert.match(archive.name,/结课/);
+const contents = Buffer.from(await archive.blob.arrayBuffer());
+assert.equal(contents.readUInt32LE(0),0x04034b50);
+assert.equal(contents.readUInt16LE(contents.length-12),3*lessons.length+6);
+assert.ok(contents.includes('drafts/82-J27-1.txt'));
+assert.ok(contents.includes(final.snapshot.code));
+const first = courses[0].phases.project;
+first.code += '\n// 新版'; checkpoint(first);
+assert.equal(projectHistory(lessons,courses).linked,1);
+assert.match(keepsake(lessons,courses).name,/阶段/);
+assert.ok(!final.snapshot.code.includes('// 新版'));
+assert.equal(restoreProject({...first,code:'a'.repeat(30001)}),undefined);
+console.log('Java project: lesson alignment, reference grading, version lineage, drafts and ZIP passed.');

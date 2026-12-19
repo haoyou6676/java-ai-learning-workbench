@@ -1,0 +1,8 @@
+# Candidate direct dependencies checked on 2026-11-06. GPU integration remains to be tested.
+# Install a matching CUDA PyTorch build separately; see README.md.
+transformers==5.22.1
+trl==1.17.1
+peft==0.21.2
+accelerate==1.15.0
+datasets==5.1.0
+bitsandbytes==0.50.2

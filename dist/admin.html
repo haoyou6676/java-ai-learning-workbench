@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="day">
+<head>
+  <link rel="stylesheet" href="/motion.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc"><meta name="robots" content="noindex,nofollow">
+  <title>教学运营 · 仰望星空</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/brand.css"><link rel="stylesheet" href="/admin.css">
+  <script type="module" src="/admin.js"></script>
+  <link rel="stylesheet" href="/learning-profile.css"><link rel="stylesheet" href="/career.css">
+<link rel="stylesheet" href="/typography.css">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/site-system.css">
+</head>
+<body class="site-interior admin-page">
+  <div class="admin-gate" id="access-gate">
+    <a class="admin-brand" href="/" aria-label="仰望星空首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="m16 2 3.7 10.3L30 16l-10.3 3.7L16 30l-3.7-10.3L2 16l10.3-3.7Z"/></svg><span>仰望星空<small>教学运营中心</small></span></a>
+    <section class="gate-content" aria-live="polite">
+      <div class="gate-orbit" aria-hidden="true"><svg viewBox="0 0 180 100"><ellipse cx="90" cy="50" rx="78" ry="29" transform="rotate(-18 90 50)"/><path d="M90 26 94 45 113 50 94 54 90 74 86 54 67 50 86 45Z"/><circle cx="149" cy="18" r="3"/></svg></div>
+      <h1 id="access-title">正在确认访问权限</h1><p id="access-description">连接教学运营服务，请稍候。</p>
+      <div class="gate-actions"><button class="theme-toggle" type="button" aria-label="切换日间与星空夜览">切换外观</button><a id="access-login" class="primary button" href="/login.html?next=%2Fadmin.html" hidden>登录账号</a><button id="access-retry" class="secondary" type="button" hidden>重新连接</button><a class="quiet-link" href="/learn.html">返回学习空间</a></div>
+    </section>
+    <details class="setup-section" id="setup-section" hidden>
+      <summary>首次设置管理员</summary>
+      <p>仅供站点负责人首次启用。请输入服务器生成的一次性初始化口令。</p>
+      <form id="setup-form">
+        <label>初始化口令<input name="token" type="password" required autocomplete="off" maxlength="256"></label>
+        <div class="form-pair"><label>管理员称呼<input name="name" required maxlength="60" autocomplete="name"></label><label>邮箱<input name="email" type="email" required maxlength="254" autocomplete="username"></label></div>
+        <label>密码<input name="password" type="password" required minlength="12" maxlength="128" autocomplete="new-password"><small>至少 12 位，请使用独立密码。</small></label>
+        <p class="form-message" id="setup-message" role="status"></p><button class="primary" type="submit">创建管理员账号</button>
+      </form>
+    </details>
+    <footer>教学运营 · 仰望星空</footer>
+  </div>
+
+  <div class="admin-shell" id="admin-shell" hidden>
+    <aside class="admin-sidebar">
+      <a class="admin-brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="m16 2 3.7 10.3L30 16l-10.3 3.7L16 30l-3.7-10.3L2 16l10.3-3.7Z"/></svg><span>仰望星空<small>教学运营中心</small></span></a>
+      <nav class="admin-nav" aria-label="后台导航">
+        <button type="button" data-view="overview" class="active" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>概览</button>
+        <button type="button" data-view="requests"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 8-2 8 2v14l-8 2-8-2Zm8-2v18M7 9l2-1m6 0 2 1M7 13l2-1m6 0 2 1"/></svg>学习需求</button>
+        <button type="button" data-view="runs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5Zm10 0v5h4M8 12h8m-8 4h5"/></svg>生成记录</button>
+        <button type="button" data-view="creations"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="6" height="6" rx="1"/><rect x="15" y="14" width="6" height="6" rx="1"/><path d="M9 7h9v7M6 10v7h9"/></svg>学生创作</button>
+        <button type="button" data-view="tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5v8l-9 5-9-5V8Zm0 10 9-5M12 13 3 8m9 5v8"/></svg>学习实践</button>
+        <button type="button" data-view="issues"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20Z"/><path d="M12 9v5m0 3v1"/></svg>问题修正</button>
+        <button type="button" data-view="users"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 7 0 0 1 14 0v2M16 4a4 4 0 0 1 0 8m3 3a7 7 0 0 1 3 6"/></svg>学生与跟进</button>
+        <button type="button" data-view="followups"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-13 5h3m3 0h2"/></svg>学习回访</button>
+        <button type="button" data-view="career"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7V4h8v3M3 7h18v14H3Zm0 6h18m-11-2v4h4v-4"/></svg>职业探索</button>
+        <button type="button" data-view="export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 15v6h16v-6"/></svg>数据导出</button>
+      </nav>
+      <div class="sidebar-bottom"><a href="/learn.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>返回学习空间</a><p>从每一次反馈出发，<br>让教学逐步变好。</p></div>
+    </aside>
+    <main class="admin-main">
+      <header class="admin-header"><div><h1 id="view-title">教学运营</h1><p id="view-description">看见学习需求，让每一次生成与修正都有迹可循。</p></div><div class="admin-identity"><button class="theme-toggle" type="button" aria-label="切换日间与星空夜览">切换外观</button><span class="identity-dot" aria-hidden="true"></span><span id="admin-name"></span><button type="button" class="quiet-button" id="logout">退出</button></div></header>
+      <div class="global-message" id="global-message" role="status" hidden></div>
+      <section id="overview-view" aria-label="运营概览">
+        <div class="overview-bar"><p id="overview-updated">正在读取运营数据</p><button type="button" id="overview-refresh" class="secondary">刷新数据</button></div>
+        <dl class="overview-counts" id="overview-counts" aria-label="运营数量"></dl>
+        <div class="overview-columns">
+          <section class="overview-block"><div class="section-heading"><h2>最近的学习需求</h2><button type="button" class="text-button" data-go="requests">查看全部 <span aria-hidden="true">→</span></button></div><div id="recent-requests" class="overview-list"></div></section>
+          <section class="overview-block"><div class="section-heading"><h2>最近的问题反馈</h2><button type="button" class="text-button" data-go="issues">查看全部 <span aria-hidden="true">→</span></button></div><div id="recent-issues" class="overview-list"></div></section>
+        </div>
+        <p class="model-note" id="model-note"></p>
+      </section>
+      <section id="records-view" hidden aria-label="数据记录">
+        <section id="student-profile-panel" hidden aria-label="学生学情详情"><button id="student-profile-back" type="button" class="lp-text lp-back">返回学生列表</button><p id="student-profile-identity" class="lp-identity"></p><div id="student-learning-profile"></div></section>
+        <section id="career-detail-panel" hidden aria-label="学生职业探索"><button type="button" id="career-detail-back" class="lp-text">返回列表</button><div id="career-admin-explorer"></div></section>
+        <div id="student-records-list">
+        <form class="table-tools" id="filter-form"><label class="search-label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="record-search" name="q" type="search" placeholder="搜索学习目标、内容或编号" aria-label="搜索记录" maxlength="100"></label><label class="status-label"><span>状态</span><select id="record-status" name="status"><option value="">全部状态</option></select></label><button type="submit" class="secondary">查询</button></form>
+        <p class="record-summary" id="record-summary" role="status"></p>
+        <div class="table-scroll" tabindex="0" aria-label="记录表格，可横向滚动"><table id="records-table"><thead id="records-head"></thead><tbody id="records-body"></tbody></table></div>
+        <div class="table-footer"><span id="record-range"></span><button type="button" id="load-more" class="secondary" hidden>加载更多</button></div>
+        </div>
+      </section>
+      <section class="export-view" id="export-view" hidden aria-label="数据导出">
+        <div class="export-intro"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 8h24v18M12 22v32h40V22M32 15v25m-9-9 9 9 9-9"/></svg><h2>把真实记录带入研究</h2><p>学习需求、生成过程和修正记录可分别导出为 JSONL，供后续整理与数据比对。每行保留一条原始记录。</p></div>
+        <form id="export-form"><label>选择数据<select name="type" id="export-type"><option value="requests">学习需求</option><option value="runs">生成记录</option><option value="tools">学习实践任务</option><option value="creations">学生创作版本</option><option value="issues">问题修正</option><option value="users">用户</option><option value="followups">学习跟进计划</option><option value="career">职业探索记录</option></select></label><p class="export-scope">按批次导出。每次下载以服务器返回的这一批为准；如有后续记录，可继续下载下一批。</p><button type="submit" class="primary" id="export-button">下载这一批 JSONL</button><button type="button" class="secondary" id="export-next" hidden>下载下一批</button><p class="form-message" id="export-message" role="status"></p></form>
+      </section>
+      <footer class="admin-footer"><span>仰望星空 · 教学运营</span><span>数据来自真实使用记录</span></footer>
+    </main>
+  </div>
+
+  <dialog class="issue-drawer" id="issue-drawer" aria-labelledby="issue-title">
+    <header class="drawer-header"><div><h2 id="issue-title">问题详情与修正</h2><p id="issue-meta"></p></div><button type="button" id="issue-close" class="icon-button" aria-label="关闭问题详情"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+    <p class="form-message" id="issue-message" role="status"></p>
+    <div id="issue-detail" hidden>
+      <div class="comparison"><section><h3>原始问题</h3><p class="issue-original" id="issue-original"></p><dl id="issue-context" class="context-list"></dl></section><section><h3>本次修正</h3><label for="issue-resolution" class="visually-hidden">修正内容</label><textarea id="issue-resolution" name="resolution" form="issue-form" placeholder="记录核查结论、修正内容与依据" rows="9" maxlength="10000"></textarea><small>修正会保留版本记录，原始反馈保持可追溯。</small></section></div>
+      <form id="issue-form"><div class="issue-fields"><label>处理状态<select name="status" id="issue-status"><option value="open">待处理</option><option value="reviewing">核查中</option><option value="resolved">已修正</option><option value="closed">已关闭</option></select></label><label>优先级<select name="priority" id="issue-priority"><option value="low">低</option><option value="normal">普通</option><option value="high">高</option></select></label><label>问题分类<select name="category" id="issue-category"><option value="content">知识内容</option><option value="teaching">教学方法</option><option value="sources">资料来源</option><option value="system">系统问题</option><option value="other">其他</option></select></label></div><button type="submit" id="issue-save" class="primary">保存修正记录</button><button type="button" id="issue-reload" class="secondary">重新读取</button></form>
+      <section class="revision-section"><h3>修正历史</h3><div id="issue-revisions"></div></section>
+    </div>
+  </dialog>
+</body>
+</html>
